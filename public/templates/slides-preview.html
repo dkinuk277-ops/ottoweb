@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Slide preview — DK Instaweb</title>
+<title>Slide preview — Ottoweb</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
@@ -21,7 +21,7 @@
   .wrap{max-width:1280px;margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem);position:relative;z-index:1}
 
   header{padding:clamp(2.5rem,6vw,4rem) 0 2rem}
-  .badge{background:var(--accent);color:var(--bg);padding:4px 8px;border-radius:3px;font-size:.72rem;letter-spacing:.14em;font-weight:700;font-family:var(--fm)}
+  .badge{background:var(--accent);width:24px;height:24px;border-radius:6px;display:inline-grid;place-items:center;vertical-align:middle;flex-shrink:0}.badge svg{display:block}.brand i,.logo i{font-style:normal;color:var(--accent)}
   h1{font-family:var(--fd);font-size:clamp(1.9rem,4.4vw,2.9rem);font-weight:500;letter-spacing:-.03em;color:var(--text-strong);margin:1rem 0 .8rem}
   .lead{color:var(--muted);max-width:62ch}
 
@@ -107,7 +107,7 @@
 
 <header>
   <div class="wrap">
-    <span class="badge">DK</span>
+    <span class="badge" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 76 76"><circle cx="27" cy="38" r="10.5" fill="none" stroke="#0A1428" stroke-width="7"/><circle cx="49" cy="38" r="10.5" fill="none" stroke="#0A1428" stroke-width="7"/></svg></span>
     <h1>Pages sliding in, no cursor</h1>
     <p class="lead">Each template's pages sit side by side inside the window. They slide in from the right on a timer, the tabs along the top track where you are, and hovering pauses it. Click a tab to jump straight to a page.</p>
   </div>

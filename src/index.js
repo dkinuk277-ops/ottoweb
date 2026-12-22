@@ -228,8 +228,8 @@ function customerEmailHtml(opts) {
     '<table width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:8px;overflow:hidden;">' +
 
     '<tr><td style="background:#0A1428;padding:24px;">' +
-    '<span style="background:#F59E0B;color:#0A1428;padding:4px 8px;border-radius:3px;font-size:12px;letter-spacing:2px;font-weight:bold;font-family:Arial,sans-serif;">DK</span>' +
-    '<span style="color:#FFF9EC;font-size:17px;font-family:Arial,sans-serif;margin-left:8px;">Instaweb</span>' +
+    '<span style="color:#FFF9EC;font-size:18px;letter-spacing:4px;font-weight:bold;font-family:Arial,sans-serif;">OTTO</span>' +
+    '<span style="color:#F59E0B;font-size:18px;letter-spacing:4px;font-weight:bold;font-family:Arial,sans-serif;">WEB</span>' +
     '</td></tr>' +
 
     '<tr><td style="padding:32px 28px 8px;">' +
@@ -282,7 +282,7 @@ function customerEmailHtml(opts) {
 
     '<tr><td style="padding:16px 28px 32px;">' +
     '<p style="margin:0;font-size:13px;color:#8a94a6;font-family:Arial,sans-serif;line-height:1.6;">' +
-    'DK Instaweb &middot; <a href="https://dkinstaweb.com" style="color:#B8823B;text-decoration:none;">dkinstaweb.com</a>' +
+    'Ottoweb &middot; <a href="https://ottoweb.app" style="color:#B8823B;text-decoration:none;">ottoweb.app</a>' +
     '</p></td></tr>' +
 
     '</table></td></tr></table></body></html>'
@@ -294,14 +294,14 @@ function customerEmailHtml(opts) {
 const BASE_CSS = `
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Inter',-apple-system,sans-serif;background:#0A1428;color:#F0EDE4;line-height:1.55;-webkit-font-smoothing:antialiased}
-  .badge{background:#F59E0B;color:#0A1428;padding:4px 8px;border-radius:3px;font-size:.72rem;letter-spacing:.14em;font-weight:700;font-family:'JetBrains Mono',monospace}
+  .badge{background:#F59E0B;width:24px;height:24px;border-radius:6px;display:inline-grid;place-items:center;vertical-align:middle;flex-shrink:0}.badge svg{display:block}.brand i,.logo i{font-style:normal;color:#F59E0B}
   a{color:inherit}
 `;
 
 function loginPage(error) {
   return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DK Instaweb — Admin</title>
+<title>Ottoweb — Admin</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>${BASE_CSS}
   body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem}
@@ -314,7 +314,7 @@ function loginPage(error) {
   .err{margin-top:1rem;padding:.7rem;background:rgba(248,113,113,.1);border:1px solid #F87171;border-radius:3px;color:#F87171;font-size:.85rem;text-align:center}
 </style></head><body>
 <form class="card" method="POST" action="/admin/login">
-  <span class="badge">DK</span>
+  <span class="badge" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 76 76"><circle cx="27" cy="38" r="10.5" fill="none" stroke="#0A1428" stroke-width="7"/><circle cx="49" cy="38" r="10.5" fill="none" stroke="#0A1428" stroke-width="7"/></svg></span>
   <h1>Admin console</h1>
   <label for="p">Password</label>
   <input id="p" type="password" name="password" required autofocus>
@@ -404,7 +404,7 @@ function adminPage(rows) {
 
   return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DK Instaweb — Submissions</title>
+<title>Ottoweb — Submissions</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>${BASE_CSS}
   .wrap{max-width:900px;margin:0 auto;padding:2.5rem 1.5rem 4rem}
@@ -451,7 +451,7 @@ function adminPage(rows) {
 </style></head><body>
   <div class="wrap">
     <header>
-      <div class="brand"><span class="badge">DK</span><span>Instaweb</span></div>
+      <div class="brand"><span class="badge" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 76 76"><circle cx="27" cy="38" r="10.5" fill="none" stroke="#0A1428" stroke-width="7"/><circle cx="49" cy="38" r="10.5" fill="none" stroke="#0A1428" stroke-width="7"/></svg></span><span>Otto<i>web</i></span></div>
       <div style="display:flex;gap:.5rem">
         <a class="logout" href="/admin/test-email">TEST EMAIL</a>
         <a class="logout" href="/admin/logout">SIGN OUT</a>
@@ -509,7 +509,7 @@ export default {
               description,
               '',
               '--',
-              'View all: https://dkinstaweb.com/admin'
+              'View all: https://ottoweb.app/admin'
             ],
             email
           )
@@ -518,7 +518,7 @@ export default {
         ctx.waitUntil(
           sendEmail(
             env,
-            "Thanks for getting in touch — DK Instaweb",
+            "Thanks for getting in touch — Ottoweb",
             [
               'Hi ' + first + ',',
               '',
@@ -530,7 +530,7 @@ export default {
               "If anything looks wrong, just reply to this email.",
               '',
               '--',
-              'DK Instaweb — dkinstaweb.com'
+              'Ottoweb — ottoweb.app'
             ],
             env.NOTIFY_TO,
             {
@@ -629,7 +629,7 @@ export default {
               'Quoted price: ' + (clean(b.recommended_price, 60) || '-'),
               '',
               '--',
-              'View all: https://dkinstaweb.com/admin'
+              'View all: https://ottoweb.app/admin'
             ],
             email
           )
@@ -652,7 +652,7 @@ export default {
           ctx.waitUntil(
             sendEmail(
               env,
-              'Your indicative quote — DK Instaweb',
+              'Your indicative quote — Ottoweb',
               [
                 'Hi ' + first + ',',
                 '',
@@ -673,7 +673,7 @@ export default {
                 'We look forward to speaking with you.',
                 '',
                 '--',
-                'DK Instaweb — dkinstaweb.com'
+                'Ottoweb — ottoweb.app'
               ],
               env.NOTIFY_TO,
               {
@@ -710,7 +710,7 @@ export default {
           ctx.waitUntil(
             sendEmail(
               env,
-              'Your enquiry — DK Instaweb',
+              'Your enquiry — Ottoweb',
               [
                 'Hi ' + first + ',',
                 '',
@@ -718,7 +718,7 @@ export default {
                 "so we'll review what you sent and come back within 24 hours with a fixed price and timeline.",
                 '',
                 '--',
-                'DK Instaweb — dkinstaweb.com'
+                'Ottoweb — ottoweb.app'
               ],
               env.NOTIFY_TO,
               {
@@ -795,7 +795,7 @@ export default {
                   (row.recommended_price ? ' (' + row.recommended_price + ')' : ''),
                 '',
                 '--',
-                'View all: https://dkinstaweb.com/admin'
+                'View all: https://ottoweb.app/admin'
               ],
               row.email
             )
@@ -821,7 +821,7 @@ export default {
           if (!alreadyEmailed) ctx.waitUntil(
             sendEmail(
               env,
-              'Your quote: ' + plan + (price ? ' — ' + price : '') + ' — DK Instaweb',
+              'Your quote: ' + plan + (price ? ' — ' + price : '') + ' — Ottoweb',
               [
                 'Hi ' + row.first_name + ',',
                 '',
@@ -852,7 +852,7 @@ export default {
                 'We look forward to speaking with you.',
                 '',
                 '--',
-                'DK Instaweb — dkinstaweb.com'
+                'Ottoweb — ottoweb.app'
               ],
               env.NOTIFY_TO,
               {
@@ -917,7 +917,7 @@ export default {
         ctx.waitUntil(
           sendEmail(
             env,
-            'DK Instaweb — user subscribed',
+            'Ottoweb — user subscribed',
             [
               first + ' ' + last + ' subscribed to unlock the template library.',
               '',
@@ -930,7 +930,7 @@ export default {
               'Reply to this email to reach them directly.',
               '',
               '--',
-              'View all: https://dkinstaweb.com/admin'
+              'View all: https://ottoweb.app/admin'
             ],
             email,
             {
@@ -950,7 +950,7 @@ export default {
                 ],
                 closing:
                   'They have been told we will contact them to understand their requirements in full. ' +
-                  'Also stored at <a href="https://dkinstaweb.com/admin" style="color:#B8823B;text-decoration:none;">dkinstaweb.com/admin</a>.'
+                  'Also stored at <a href="https://ottoweb.app/admin" style="color:#B8823B;text-decoration:none;">ottoweb.app/admin</a>.'
               })
             }
           )
@@ -959,16 +959,16 @@ export default {
         ctx.waitUntil(
           sendEmail(
             env,
-            'Your template library — DK Instaweb',
+            'Your template library — Ottoweb',
             [
               'Hi ' + first + ',',
               '',
               'Thanks for subscribing and showing your interest. All fifteen demos are now',
               'open on your browser — just head back to the page and click any of them.',
               '',
-              'https://dkinstaweb.com/templates/',
+              'https://ottoweb.app/templates/',
               '',
-              'Get a quote: https://dkinstaweb.com/quote',
+              'Get a quote: https://ottoweb.app/quote',
               'Answer a few short questions and you will see an indicative price straight away.',
               '',
               'Each one has three or four working pages, so click the navigation and press the buttons.',
@@ -980,7 +980,7 @@ export default {
               'No obligation at any stage.',
               '',
               '--',
-              'DK Instaweb — dkinstaweb.com'
+              'Ottoweb — ottoweb.app'
             ],
             env.NOTIFY_TO,
             {
@@ -992,7 +992,7 @@ export default {
                   'Each has three or four working pages, so open the navigation and press the buttons. ' +
                   '<strong>We will be in touch shortly to understand your requirements in full.</strong>',
                 cta: {
-                  url: 'https://dkinstaweb.com/quote',
+                  url: 'https://ottoweb.app/quote',
                   label: 'GET A QUOTE',
                   note:
                     'Answer a few short questions about what you need and you will see an indicative price straight away. ' +
@@ -1074,7 +1074,7 @@ export default {
 
       const result = await sendEmail(
         env,
-        'DK Instaweb — test email',
+        'Ottoweb — test email',
         ['This is a test from /admin/test-email.', '', 'If you are reading this, notifications are working.'],
         null
       );
@@ -1131,7 +1131,7 @@ export default {
           '.when{color:#4a5568;font-size:.7rem;margin:.3rem 0 0 16px;font-family:JetBrains Mono,monospace}' +
           'h2{font-family:Sora,sans-serif;font-weight:500;font-size:1.1rem;color:#FFF9EC;margin:2rem 0 1rem}' +
           '</style></head><body><div class="wrap">' +
-          '<span class="badge">DK</span><h1>Email test</h1>' +
+          '<span class="badge" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 76 76"><circle cx="27" cy="38" r="10.5" fill="none" stroke="#0A1428" stroke-width="7"/><circle cx="49" cy="38" r="10.5" fill="none" stroke="#0A1428" stroke-width="7"/></svg></span><h1>Email test</h1>' +
           '<div class="box">' + rows + '</div>' +
           '<div class="res ' + (result && result.ok ? 'good' : 'bad') + '">' +
           (result && result.ok
