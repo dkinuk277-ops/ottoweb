@@ -21,7 +21,10 @@
     --surface-2: rgba(255,255,255,0.06);
     --accent: #22D3EE;
     --accent-hot: #67E8F9;
-    --accent-glow: rgba(245, 158, 11, 0.15);
+    --accent-glow: rgba(34, 211, 238, 0.15);
+    --panel: #0A1A24;
+    --raise: #122838;
+    --ink: #04131A;
     --text: #E2EDF1;
     --text-strong: #F4FBFD;
     --muted: #7D939D;
@@ -40,7 +43,7 @@
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
-  html { scroll-behavior: smooth; }
+  html { scroll-padding-top: 110px; scroll-behavior: smooth; }
 
   body {
     font-family: var(--font-body);
@@ -742,6 +745,144 @@
     color: var(--muted-2);
   }
   .footer-bottom a:hover { color: var(--accent); }
+
+  /* ---------- Nav: two groups with dropdowns ---------- */
+  .nav-inner{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+  .grp{display:flex;align-items:center;gap:.25rem;flex-wrap:wrap}
+  .grp.primary{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:.25rem}
+  .grp.right{margin-left:auto;gap:.4rem}
+  .nl{position:relative}
+  .nl>button,.nl>a{display:flex;align-items:center;gap:.35rem;background:transparent;border:0;cursor:pointer;
+    font-family:var(--font-body);font-size:.88rem;font-weight:500;color:var(--text);padding:.52rem .85rem;
+    border-radius:8px;text-decoration:none;transition:background .18s,color .18s}
+  .nl>button:hover,.nl>a:hover,.nl.open>button{background:var(--raise);color:var(--text-strong)}
+  .nl>button svg{transition:transform .22s}
+  .nl.open>button svg{transform:rotate(180deg)}
+  .dd{position:absolute;top:calc(100% + 10px);left:0;min-width:300px;background:var(--panel);
+    border:1px solid var(--line-strong);border-radius:13px;padding:.5rem;z-index:90;
+    box-shadow:0 30px 60px -28px #000;opacity:0;visibility:hidden;transform:translateY(-6px);
+    transition:opacity .2s,transform .2s,visibility .2s}
+  .nl.open .dd{opacity:1;visibility:visible;transform:translateY(0)}
+  .dd a{display:flex;gap:.7rem;align-items:flex-start;padding:.6rem .7rem;border-radius:9px;transition:background .16s}
+  .dd a:hover{background:var(--raise)}
+  .dd .di{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex-shrink:0;color:var(--accent);
+    background:rgba(34,211,238,.12);box-shadow:inset 0 0 0 1px rgba(34,211,238,.28)}
+  .dd strong{display:block;font-size:.87rem;font-weight:600;color:var(--text-strong)}
+  .dd span.dsub{display:block;font-size:.76rem;color:var(--muted);line-height:1.42}
+  .dd hr{border:0;border-top:1px solid var(--line);margin:.4rem .7rem}
+  .dd .all{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.11em;color:var(--accent);padding:.5rem .7rem;display:block}
+  .slink{font-size:.83rem;color:var(--muted);padding:.45rem .6rem;border-radius:7px;text-decoration:none;transition:color .18s}
+  .slink:hover{color:var(--accent)}
+  .wa{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--font-mono);font-size:.68rem;font-weight:700;
+    letter-spacing:.07em;padding:.6rem .9rem;border-radius:8px;color:#25D366;text-decoration:none;
+    background:rgba(37,211,102,.1);box-shadow:inset 0 0 0 1px rgba(37,211,102,.35);transition:all .2s}
+  .wa:hover{background:rgba(37,211,102,.18);color:#4AE583}
+  @media(max-width:1060px){.grp.right .slink{display:none}}
+  @media(max-width:860px){.grp.primary{width:100%;order:3;justify-content:flex-start}.dd{left:0;right:0;min-width:0}}
+
+  /* ---------- Glossy buttons ---------- */
+  .btn-primary,.nav-cta{position:relative;overflow:hidden;border:0;
+    background:linear-gradient(180deg,var(--accent-hot),var(--accent) 55%,#15A8BF);color:var(--ink);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 24px -10px rgba(34,211,238,.65)}
+  .btn-primary::after,.nav-cta::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);
+    transform:translateX(-120%);transition:transform .65s cubic-bezier(.3,.7,.3,1)}
+  .btn-primary:hover::after,.nav-cta:hover::after{transform:translateX(120%)}
+  .btn-primary:hover,.nav-cta:hover{transform:translateY(-2px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 16px 34px -12px rgba(34,211,238,.8)}
+
+  /* ---------- Marquee ---------- */
+  .mq{border-block:1px solid var(--line);background:linear-gradient(180deg,var(--panel),var(--bg));
+    overflow:hidden;padding:.9rem 0;position:relative}
+  .mq::before,.mq::after{content:"";position:absolute;top:0;bottom:0;width:120px;z-index:2;pointer-events:none}
+  .mq::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+  .mq::after{right:0;background:linear-gradient(270deg,var(--bg),transparent)}
+  .mqt{display:flex;width:max-content;animation:mqslide 38s linear infinite}
+  .mq:hover .mqt{animation-play-state:paused}
+  @keyframes mqslide{to{transform:translateX(-50%)}}
+  .mqt>span{display:flex;align-items:center;gap:1.6rem;padding-right:1.6rem;
+    font-family:var(--font-mono);font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;
+    color:var(--muted);white-space:nowrap}
+  .mqt b{color:var(--text-strong);font-weight:500}
+  .mqt i{width:5px;height:5px;border-radius:50%;background:var(--accent);flex-shrink:0;display:block}
+
+  /* ---------- Why AI ---------- */
+  .why{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:2rem}
+  @media(max-width:880px){.why{grid-template-columns:1fr}}
+  .wc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.6rem;position:relative;overflow:hidden}
+  .wc::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,var(--accent),transparent)}
+  .wc .wi{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin-bottom:1rem;color:var(--accent);
+    background:rgba(34,211,238,.12);box-shadow:inset 0 0 0 1px rgba(34,211,238,.3)}
+  .wc h3{font-family:var(--font-display);font-size:1.1rem;font-weight:600;color:var(--text-strong);letter-spacing:-.02em;margin-bottom:.45rem}
+  .wc p{font-size:.89rem;color:var(--muted);line-height:1.55}
+  .wc .pf{font-family:var(--font-mono);font-size:.65rem;letter-spacing:.1em;color:var(--muted-2);
+    margin-top:1rem;padding-top:.85rem;border-top:1px solid var(--line)}
+  .wc .pf b{color:var(--accent)}
+
+  /* ---------- Service cards ---------- */
+  .srow{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin-top:2rem}
+  @media(max-width:860px){.srow{grid-template-columns:1fr}}
+  .scard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.5rem;
+    scroll-margin-top:120px;transition:border-color .25s,transform .25s,box-shadow .25s}
+  .scard:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 26px 52px -32px rgba(34,211,238,.6)}
+  .scard:target{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 26px 52px -32px rgba(34,211,238,.6)}
+  .sc-h{display:flex;align-items:center;gap:.75rem;margin-bottom:.7rem}
+  .sc-i{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex-shrink:0;color:var(--accent);
+    background:rgba(34,211,238,.12);box-shadow:inset 0 0 0 1px rgba(34,211,238,.3)}
+  .sc-h h3{font-family:var(--font-display);font-size:1.08rem;font-weight:600;color:var(--text-strong);letter-spacing:-.02em}
+  .scard>p{font-size:.9rem;color:var(--muted);margin-bottom:.9rem}
+  .bul{list-style:none;display:grid;gap:.38rem;margin-bottom:1rem;padding:0}
+  .bul li{font-size:.84rem;color:var(--muted);padding-left:1.3rem;position:relative}
+  .bul li::before{content:"";position:absolute;left:0;top:.42em;width:8px;height:5px;border-left:2px solid var(--accent);
+    border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+  .sc-cta{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.1em;color:var(--accent);text-decoration:none;
+    display:block;padding-top:.85rem;border-top:1px solid var(--line);transition:color .18s}
+  .sc-cta:hover{color:var(--accent-hot)}
+
+  /* ---------- Lifecycle ---------- */
+  .life{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2rem;counter-reset:lc}
+  @media(max-width:900px){.life{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.life{grid-template-columns:1fr}}
+  .lc{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:1.3rem;display:flex;flex-direction:column}
+  .lc::before{counter-increment:lc;content:"0" counter(lc);font-family:var(--font-mono);font-size:.68rem;letter-spacing:.12em;color:var(--accent)}
+  .lc h4{font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--text-strong);margin:.5rem 0 .35rem;letter-spacing:-.02em}
+  .lc p{font-size:.85rem;color:var(--muted);line-height:1.5;flex:1}
+  .lc a{display:block;margin-top:.9rem;padding-top:.8rem;border-top:1px solid var(--line);text-decoration:none;
+    font-family:var(--font-mono);font-size:.62rem;letter-spacing:.1em;color:var(--accent);transition:color .18s}
+  .lc a:hover{color:var(--accent-hot)}
+
+  /* ---------- Closing band ---------- */
+  .band{position:relative;overflow:hidden;border-top:1px solid var(--line);
+    background:linear-gradient(180deg,var(--bg-2),var(--bg));text-align:center}
+  .band::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(640px 240px at 50% -40%, rgba(34,211,238,.2), transparent 70%)}
+  .band .container{position:relative}
+  .band h2{font-family:var(--font-display);font-size:clamp(1.6rem,4vw,2.4rem);font-weight:600;letter-spacing:-.035em;
+    color:var(--text-strong);margin-bottom:.7rem;text-wrap:balance}
+  .band p{color:var(--muted);max-width:52ch;margin:0 auto 1.6rem}
+  .band .r{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+
+  /* ---------- Footer ---------- */
+  .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem}
+  @media(max-width:820px){.fgrid{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.fgrid{grid-template-columns:1fr}}
+  .fcol h4{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);margin-bottom:.8rem}
+  .fcol a{display:block;font-size:.86rem;color:var(--muted);padding:.22rem 0;text-decoration:none;transition:color .18s}
+  .fcol a:hover{color:var(--accent)}
+  .fbrand b{font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--text-strong);letter-spacing:-.03em}
+  .fbrand p{font-size:.85rem;color:var(--muted);margin:.5rem 0 .8rem;max-width:34ch}
+  .fbrand span{font-family:var(--font-mono);font-size:.76rem;color:var(--accent)}
+  .fbot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:2rem;padding-top:1.3rem;
+    border-top:1px solid var(--line);font-size:.78rem;color:var(--muted-2)}
+  .fbot div{display:flex;gap:1.2rem;flex-wrap:wrap}
+  .fbot a{color:var(--muted-2);text-decoration:none}
+  .fbot a:hover{color:var(--accent)}
+
+  /* ---------- Hero stats ---------- */
+  .hstats{display:flex;gap:2.2rem;flex-wrap:wrap;margin-top:2.2rem;padding-top:1.5rem;border-top:1px solid var(--line)}
+  .hstats b{display:block;font-family:var(--font-display);font-size:1.45rem;font-weight:600;color:var(--text-strong);letter-spacing:-.03em}
+  .hstats span{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2)}
+
 </style>
 </head>
 <body>
@@ -756,13 +897,43 @@
     <button class="nav-toggle" aria-label="Toggle menu" onclick="document.getElementById('nav-links').classList.toggle('open')">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
     </button>
-    <div class="nav-links" id="nav-links">
-      <a href="#services">Services</a>
-      <a href="#work">Work</a>
-      <a href="#industries">Industries</a>
-      <a href="/templates/">Templates</a>
-      <a href="#process">Process</a>
-      <a href="/quote" class="nav-cta">GET A QUOTE</a>
+
+    <div class="grp primary" id="nav-links">
+      <div class="nl" data-dd>
+        <button aria-expanded="false">Websites <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="dd">
+            <a href="#web-build"><span class="di"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="15" rx="2"/><path d="M3 9h18"/></svg></span><span><strong>Website design &amp; build</strong><span class="dsub">Marketing sites from 1 to 20 pages</span></span></a>
+            <a href="#web-landing"><span class="di"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 4h16v6H4zM4 14h9v6H4zM17 14h3v6h-3z"/></svg></span><span><strong>Landing pages</strong><span class="dsub">Single-page campaigns built to convert</span></span></a>
+            <a href="#web-rescue"><span class="di"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12a9 9 0 11-3-6.7M21 3v6h-6"/></svg></span><span><strong>Site rescue &amp; redesign</strong><span class="dsub">Fix or rebuild a site that has gone stale</span></span></a>
+            <a href="#web-shop"><span class="di"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 7h12l1 13H5zM9 7V5a3 3 0 016 0v2"/></svg></span><span><strong>Online shops</strong><span class="dsub">Catalogue, checkout and payments</span></span></a>
+            <a href="#web-seo"><span class="di"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><span><strong>SEO &amp; content</strong><span class="dsub">On-page SEO, copy and blog setup</span></span></a>
+            <a href="#web-host"><span class="di"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/></svg></span><span><strong>Hosting &amp; domains</strong><span class="dsub">Fast hosting, SSL, email and backups</span></span></a>
+            <hr>
+            <a class="all" href="#websites">ALL WEBSITE SERVICES →</a>
+        </div>
+      </div>
+      <div class="nl" data-dd>
+        <button aria-expanded="false">Apps &amp; AI <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="dd">
+            <a href="#app-desktop"><span class="di"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span><strong>Desktop apps</strong><span class="dsub">Windows and Mac tools your team runs daily</span></span></a>
+            <a href="#app-tools"><span class="di"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 3h8v8H3zM13 3h8v5h-8zM13 10h8v11h-8zM3 13h8v8H3z"/></svg></span><span><strong>Internal tools &amp; dashboards</strong><span class="dsub">Replace the spreadsheet everyone dreads</span></span></a>
+            <a href="#app-ai"><span class="di"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9" stroke-opacity=".45"/></svg></span><span><strong>AI assistants &amp; chatbots</strong><span class="dsub">Trained on your content, not generic</span></span></a>
+            <a href="#app-auto"><span class="di"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7h10M4 17h7M17 4v16M20 7l-3-3-3 3M14 17h6"/></svg></span><span><strong>Integrations &amp; automation</strong><span class="dsub">Join up the systems you already pay for</span></span></a>
+            <a href="#app-care"><span class="di"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span><span><strong>Managed care plans</strong><span class="dsub">Monitoring, updates, backups, support</span></span></a>
+            <hr>
+            <a class="all" href="#apps">ALL APP &amp; AI SERVICES →</a>
+        </div>
+      </div>
+      <div class="nl"><a href="/templates/">Templates</a></div>
+      <div class="nl"><a href="#work">Work</a></div>
+      <div class="nl"><a href="#process">Process</a></div>
+    </div>
+
+    <div class="grp right">
+      <a class="slink" href="#industries">Industries ↗</a>
+      <a class="slink" href="#contact">Contact ↗</a>
+      <a class="wa" href="#contact" aria-label="Message us on WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm0 18.15a8.2 8.2 0 01-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 01-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 012.41 5.82c0 4.54-3.69 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.47c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg> WhatsApp</a>
+      <a href="/quote" class="btn nav-cta">GET A QUOTE</a>
     </div>
   </div>
 </nav>
@@ -773,61 +944,169 @@
     <div>
       <div class="status-pill" data-rv="up">
         <span class="status-dot"></span>
-        Accepting new projects · September 2026
+        Taking on new projects
       </div>
       <h1 class="display" data-rv="up" data-rv-d="80">
-        Professional websites, <em class="italic-accent">live in days</em> — not months.
+        AI-powered websites and apps, delivered in days — <em class="italic-accent">not months</em>.
       </h1>
       <p class="lead hero-lead" data-rv="up" data-rv-d="160">
-        Discovery call. Requirements intake. Fixed quote. Clear timeline. Draft review. Final delivery. Every project tailored to what you actually need — nothing you don't. AI-accelerated. Human-crafted. Priced for real budgets.
+        Make your marketing and your business go live without the long wait. Fixed price agreed up front, every line checked by a human, and looked after once you're live.
       </p>
       <div class="hero-cta" data-rv="up" data-rv-d="240">
-        <a href="/quote" class="btn btn-primary">
-          Get a quote in 2 minutes
-          <span class="arrow">→</span>
-        </a>
+        <a href="/quote" class="btn btn-primary">Get a quote in 2 minutes <span class="arrow">→</span></a>
         <a href="#process" class="btn btn-secondary">How it works</a>
       </div>
-      <div class="hero-meta" data-rv="up" data-rv-d="320">
-        Built for <strong>real estate, SMBs, SaaS startups, manufacturers, government, and non-profits</strong> — from Manchester, UK.
+      <div class="hstats" data-rv="up" data-rv-d="320">
+        <div><b>Days</b><span>Not months</span></div>
+        <div><b>Fixed</b><span>Price agreed up front</span></div>
+        <div><b>15</b><span>Live demos to browse</span></div>
+        <div><b>UK &amp; India</b><span>Priced for both</span></div>
       </div>
     </div>
   </div>
 </section>
 
+<div class="mq" aria-hidden="true">
+  <div class="mqt">
+    <span><b>Website design</b><i></i><b>Desktop apps</b><i></i><b>AI assistants</b><i></i><b>Internal dashboards</b><i></i><b>Online shops</b><i></i><b>Site rescue</b><i></i><b>Integrations</b><i></i><b>Managed hosting</b><i></i><b>SEO &amp; content</b><i></i><b>Landing pages</b><i></i></span>
+    <span><b>Website design</b><i></i><b>Desktop apps</b><i></i><b>AI assistants</b><i></i><b>Internal dashboards</b><i></i><b>Online shops</b><i></i><b>Site rescue</b><i></i><b>Integrations</b><i></i><b>Managed hosting</b><i></i><b>SEO &amp; content</b><i></i><b>Landing pages</b><i></i></span>
+  </div>
+</div>
+
 <!-- ===== SERVICES ===== -->
-<section id="services" class="pad">
+<section id="why" class="pad">
   <div class="container">
     <div class="section-head">
       <div data-rv="left">
-        <span class="eyebrow">Services</span>
-        <h2 class="display">What we do</h2>
+        <span class="eyebrow">Why AI, and where it stops</span>
+        <h2 class="display">AI does the hours. A human does the judgement.</h2>
       </div>
       <p class="lead" data-rv="right" data-rv-d="120">
-        Design, build, hosting and support — handled end to end, so you can focus on running the business the website is there to serve.
+        AI is how we get your build down from months to days. It is not what you are buying, and it is not left unsupervised.
       </p>
     </div>
+    <div class="why">
+      <div class="wc" data-rv="up">
+        <span class="wi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13H11l-1 9 8.5-11H12z"/></svg></span>
+        <h3>Speed</h3>
+        <p>Scaffolding, layout, boilerplate and content drafts are generated rather than typed. That removes most of the hours a traditional studio bills you for, which is why a site lands in days.</p>
+        <div class="pf">TYPICAL BUILD <b>3&ndash;10 days</b></div>
+      </div>
+      <div class="wc" data-rv="up" data-rv-d="90">
+        <span class="wi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span>
+        <h3>Accuracy</h3>
+        <p>Every page is reviewed by a person before it ships: links, forms, prices, spelling, accessibility, how it behaves on a phone. The time AI saves is spent on checking, not pocketed.</p>
+        <div class="pf">HUMAN SIGN-OFF ON <b>every page</b></div>
+      </div>
+      <div class="wc" data-rv="up" data-rv-d="180">
+        <span class="wi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18M9 16l2 2 4-4"/></svg></span>
+        <h3>Delivery</h3>
+        <p>You get a fixed price and a date in writing before anything starts. If the scope changes you approve it first, and the date moves with your agreement or not at all.</p>
+        <div class="pf">FIXED PRICE AND DATE <b>up front</b></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <div class="services-grid">
-      <div class="service-card" data-rv="up" data-rv-d="0">
-        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="1"/><line x1="3" y1="9" x2="21" y2="9"/><circle cx="6" cy="6.5" r="0.5" fill="currentColor"/><circle cx="8" cy="6.5" r="0.5" fill="currentColor"/></svg>
-        <h3>Web design &amp; build</h3>
-        <p>Custom-designed, mobile-first websites that reflect your brand — not another off-the-shelf template. Built to load fast, rank well, and convert visitors into enquiries.</p>
+<section id="websites" class="pad">
+  <div class="container">
+    <div class="section-head">
+      <div data-rv="left">
+        <span class="eyebrow">Website services</span>
+        <h2 class="display">Sites that earn their keep</h2>
       </div>
-      <div class="service-card" data-rv="up" data-rv-d="90">
-        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6"/><path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
-        <h3>Hosting &amp; domains</h3>
-        <p>Fast, secure managed hosting with SSL, daily backups, and 99.9% uptime. Domain registration and professional email setup — end-to-end, no fiddling.</p>
+      <p class="lead" data-rv="right" data-rv-d="120">
+        Every build is from scratch, to your brand and your structure. No recoloured template, and no page builder you will be stuck maintaining.
+      </p>
+    </div>
+    <div class="srow">
+      <div class="scard" id="web-build" data-rv="up">
+        <div class="sc-h"><span class="sc-i"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="15" rx="2"/><path d="M3 9h18"/></svg></span><h3>Website design &amp; build</h3></div>
+        <p>Marketing sites from a single page to twenty, designed around what your customers actually need to do.</p>
+        <ul class="bul"><li>Custom design, no templates</li><li>Mobile, tablet and desktop</li><li>Forms, bookings and lead capture</li><li>Domain, email and hosting set up</li></ul>
+        <a class="sc-cta" href="/quote">GET A PRICE FOR THIS →</a>
       </div>
-      <div class="service-card" data-rv="up" data-rv-d="180">
-        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-        <h3>Maintenance &amp; support</h3>
-        <p>Monthly plans for content updates, security patches, plugin updates, and technical support. Predictable pricing, one point of contact, no hourly-rate surprises.</p>
+      <div class="scard" id="web-landing" data-rv="up">
+        <div class="sc-h"><span class="sc-i"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v6H4zM4 14h9v6H4zM17 14h3v6h-3z"/></svg></span><h3>Landing pages</h3></div>
+        <p>One page, one job. Built for a campaign, a launch, or an ad spend you want to stop wasting.</p>
+        <ul class="bul"><li>Single conversion goal</li><li>Analytics and event tracking</li><li>Built to test and iterate</li><li>Quickest thing we make</li></ul>
+        <a class="sc-cta" href="/quote">GET A PRICE FOR THIS →</a>
       </div>
-      <div class="service-card" data-rv="up" data-rv-d="270">
-        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <h3>SEO &amp; analytics</h3>
-        <p>Search-ready structure, schema markup, sitemap submission, and analytics setup — so you can see what's working, measure what matters, and improve on it.</p>
+      <div class="scard" id="web-rescue" data-rv="up">
+        <div class="sc-h"><span class="sc-i"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a9 9 0 11-3-6.7M21 3v6h-6"/></svg></span><h3>Site rescue &amp; redesign</h3></div>
+        <p>Inherited something broken, slow, or abandoned by its last developer? We take it over or rebuild it properly.</p>
+        <ul class="bul"><li>Audit of what is there now</li><li>Speed and accessibility fixes</li><li>Content migrated, nothing lost</li><li>You keep the domain and the data</li></ul>
+        <a class="sc-cta" href="/quote">GET A PRICE FOR THIS →</a>
+      </div>
+      <div class="scard" id="web-shop" data-rv="up">
+        <div class="sc-h"><span class="sc-i"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h12l1 13H5zM9 7V5a3 3 0 016 0v2"/></svg></span><h3>Online shops</h3></div>
+        <p>Catalogue, basket and checkout, wired to a payment provider that works in your market.</p>
+        <ul class="bul"><li>Product catalogue and filters</li><li>Stripe, Razorpay or PayPal</li><li>Order emails and stock tracking</li><li>Training so you can add products</li></ul>
+        <a class="sc-cta" href="/quote">GET A PRICE FOR THIS →</a>
+      </div>
+      <div class="scard" id="web-seo" data-rv="up">
+        <div class="sc-h"><span class="sc-i"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><h3>SEO &amp; content</h3></div>
+        <p>The groundwork that decides whether anyone finds the site, done at build time rather than bolted on later.</p>
+        <ul class="bul"><li>Page titles, meta and structured data</li><li>Sitemap, robots and analytics</li><li>Blog set up and first posts drafted</li><li>Speed scores you can show someone</li></ul>
+        <a class="sc-cta" href="/quote">GET A PRICE FOR THIS →</a>
+      </div>
+      <div class="scard" id="web-host" data-rv="up">
+        <div class="sc-h"><span class="sc-i"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/></svg></span><h3>Hosting &amp; domains</h3></div>
+        <p>Fast global hosting, SSL, email routing, and the domain admin nobody else wants to deal with.</p>
+        <ul class="bul"><li>Global edge hosting, free SSL</li><li>Business email on your domain</li><li>Daily backups</li><li>No surprise renewal invoices</li></ul>
+        <a class="sc-cta" href="/quote">GET A PRICE FOR THIS →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="apps" class="pad" style="background:var(--bg-2);border-block:1px solid var(--line)">
+  <div class="container">
+    <div class="section-head">
+      <div data-rv="left">
+        <span class="eyebrow">Apps &amp; AI</span>
+        <h2 class="display">Software that does the boring part</h2>
+      </div>
+      <p class="lead" data-rv="right" data-rv-d="120">
+        Most small businesses do not need an app in the App Store. They need one tool that replaces four spreadsheets and three WhatsApp groups. That is what we build.
+      </p>
+    </div>
+    <div class="srow">
+      <div class="scard" id="app-desktop" data-rv="up">
+        <div class="sc-h"><span class="sc-i"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><h3>Desktop apps</h3></div>
+        <p>Windows and Mac applications your team opens every morning. Installed properly, updated automatically.</p>
+        <ul class="bul"><li>Works offline, syncs when back online</li><li>Signed installers, auto-update built in</li><li>Your data stays on your infrastructure</li><li>Training and handover documentation</li></ul>
+        <a class="sc-cta" href="/quote">GET A PRICE FOR THIS →</a>
+      </div>
+      <div class="scard" id="app-tools" data-rv="up">
+        <div class="sc-h"><span class="sc-i"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3h8v8H3zM13 3h8v5h-8zM13 10h8v11h-8zM3 13h8v8H3z"/></svg></span><h3>Internal tools &amp; dashboards</h3></div>
+        <p>Job tracking, quoting, stock, scheduling, reporting. The thing currently held together by one enormous spreadsheet.</p>
+        <ul class="bul"><li>Roles and permissions per user</li><li>Live dashboards and exports</li><li>Audit trail of who changed what</li><li>Imports your existing spreadsheet</li></ul>
+        <a class="sc-cta" href="/quote">GET A PRICE FOR THIS →</a>
+      </div>
+      <div class="scard" id="app-ai" data-rv="up">
+        <div class="sc-h"><span class="sc-i"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9" stroke-opacity=".45"/></svg></span><h3>AI assistants &amp; chatbots</h3></div>
+        <p>Trained on your documents, your prices and your policies, so it answers like your business rather than like the internet.</p>
+        <ul class="bul"><li>Answers from your own content only</li><li>Books appointments and captures leads</li><li>Hands over to a human when stuck</li><li>Transcript log so you see what is asked</li></ul>
+        <a class="sc-cta" href="/quote">GET A PRICE FOR THIS →</a>
+      </div>
+      <div class="scard" id="app-auto" data-rv="up">
+        <div class="sc-h"><span class="sc-i"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h10M4 17h7M17 4v16M20 7l-3-3-3 3M14 17h6"/></svg></span><h3>Integrations &amp; automation</h3></div>
+        <p>Join up the systems you already pay for, so the same information stops being typed in three times.</p>
+        <ul class="bul"><li>CRM, accounting, email, calendars</li><li>Scheduled jobs and alerts</li><li>Document and invoice generation</li><li>Failure notifications, not silent breakage</li></ul>
+        <a class="sc-cta" href="/quote">GET A PRICE FOR THIS →</a>
+      </div>
+      <div class="scard" id="app-care" data-rv="up">
+        <div class="sc-h"><span class="sc-i"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Managed care plans</h3></div>
+        <p>Building it is the easy part. Keeping it working for three years is the bit most people get wrong.</p>
+        <ul class="bul"><li>Uptime monitoring with alerts to us first</li><li>Security patches and dependency updates</li><li>Daily backups, tested restores</li><li>A set number of change requests monthly</li></ul>
+        <a class="sc-cta" href="/quote">GET A PRICE FOR THIS →</a>
+      </div>
+      <div class="scard" id="app-support" data-rv="up">
+        <div class="sc-h"><span class="sc-i"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 18h.01"/><path d="M9.5 9a2.5 2.5 0 115 .5c0 1.5-2.5 2-2.5 3.5"/><circle cx="12" cy="12" r="9"/></svg></span><h3>Support &amp; training</h3></div>
+        <p>A named person who answers, and documentation written for your staff rather than for developers.</p>
+        <ul class="bul"><li>Email and phone support</li><li>Walkthrough videos for your team</li><li>Written handover guide</li><li>Quarterly review call</li></ul>
+        <a class="sc-cta" href="/quote">GET A PRICE FOR THIS →</a>
       </div>
     </div>
   </div>
@@ -993,57 +1272,18 @@
   <div class="container">
     <div class="section-head">
       <div data-rv="left">
-        <span class="eyebrow">Process</span>
-        <h2 class="display">How it works</h2>
+        <span class="eyebrow">How it goes</span>
+        <h2 class="display">Build it, ship it, then look after it</h2>
       </div>
       <p class="lead" data-rv="right" data-rv-d="120">
-        One point of contact from first call to launch, a fixed price before any work starts, and a clear timeline you can hold us to. Here's exactly what happens after you get in touch.
+        The fourth step is the one most studios skip, and it is the reason so many small-business sites rot within a year.
       </p>
     </div>
-
-    <div class="process-timeline">
-      <div class="process-step" data-rv="up" data-rv-d="0">
-        <div class="step-num">STEP 01</div>
-        <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        <h4>Discovery call</h4>
-        <p>A 30-minute call to understand your business, your audience, and what "done" looks like. Free, no obligation.</p>
-        <div class="duration">Day 1</div>
-      </div>
-      <div class="process-step" data-rv="up" data-rv-d="70">
-        <div class="step-num">STEP 02</div>
-        <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
-        <h4>Requirements intake</h4>
-        <p>We capture your goals, pages, features, content, and inspirations in a structured brief you approve. Nothing missed. Nothing assumed.</p>
-        <div class="duration">Day 1–2</div>
-      </div>
-      <div class="process-step" data-rv="up" data-rv-d="140">
-        <div class="step-num">STEP 03</div>
-        <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-        <h4>Fixed quote</h4>
-        <p>Within 24 hours of the brief, you get a fixed price and payment schedule. No hidden extras. What you sign is what you pay.</p>
-        <div class="duration">Day 2</div>
-      </div>
-      <div class="process-step" data-rv="up" data-rv-d="210">
-        <div class="step-num">STEP 04</div>
-        <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        <h4>Clear timeline</h4>
-        <p>Milestone dates for design, build, review, and launch — shared before we start so you always know where the project is.</p>
-        <div class="duration">Day 2</div>
-      </div>
-      <div class="process-step" data-rv="up" data-rv-d="280">
-        <div class="step-num">STEP 05</div>
-        <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-        <h4>Draft review</h4>
-        <p>You see a working preview before launch. Two rounds of revisions included — real feedback, actioned quickly, no ping-pong.</p>
-        <div class="duration">Day 3–7</div>
-      </div>
-      <div class="process-step" data-rv="up" data-rv-d="350">
-        <div class="step-num">STEP 06</div>
-        <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-        <h4>Final delivery</h4>
-        <p>We connect your domain, configure email, submit to search engines, and hand over a live site — plus a short walkthrough video.</p>
-        <div class="duration">Day 7–10</div>
-      </div>
+    <div class="life">
+      <div class="lc" data-rv="up"><h4>Scope</h4><p>A call, then a written scope with a fixed price and a date. No hourly billing, no moving target.</p><a href="/quote">SHARE YOUR REQUIREMENTS →</a></div>
+      <div class="lc" data-rv="up" data-rv-d="80"><h4>Build</h4><p>AI accelerates the groundwork, a human does the judgement. You see a working draft early, not a slide deck.</p><a href="#work">SEE THE DEMOS →</a></div>
+      <div class="lc" data-rv="up" data-rv-d="160"><h4>Ship</h4><p>Domain, SSL, email, analytics and backups configured. Live, tested, and handed over with documentation.</p><a href="#contact">ASK WHAT IS INVOLVED →</a></div>
+      <div class="lc" data-rv="up" data-rv-d="240"><h4>Manage</h4><p>Monitoring, updates and changes on a care plan. If something breaks at 2am, we hear about it before you do.</p><a href="#app-care">SEE CARE PLANS →</a></div>
     </div>
   </div>
 </section>
@@ -1100,49 +1340,47 @@
 </section>
 
 <!-- ===== FOOTER ===== -->
+<section class="band pad">
+  <div class="container">
+    <h2 data-rv="up">Tell us what you need. Get a price today.</h2>
+    <p data-rv="up" data-rv-d="80">Answer a few questions and you will see an indicative figure straight away, with no call required first.</p>
+    <div class="r" data-rv="up" data-rv-d="160">
+      <a href="/quote" class="btn btn-primary">Get a quote in 2 minutes <span class="arrow">→</span></a>
+      <a href="/templates/" class="btn btn-secondary">Browse 15 live demos</a>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="container">
-    <div class="footer-inner">
-      <div>
-        <div class="logo">
-          <span class="logo-badge" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 76 76"><circle cx="27" cy="38" r="10.5" fill="none" stroke="#06121A" stroke-width="7"/><circle cx="49" cy="38" r="10.5" fill="none" stroke="#06121A" stroke-width="7"/></svg></span>
-          <span>Otto<i>web</i></span>
-        </div>
-        <p class="tagline">Professional websites, live in days — not months. AI-accelerated web design &amp; hosting from Manchester, UK.</p>
+    <div class="fgrid">
+      <div class="fcol fbrand">
+        <b>Ottoweb</b>
+        <p>AI-powered websites and apps, delivered in days. Built in Manchester, working across the UK and India.</p>
+        <span>hellocompsilon@gmail.com</span>
       </div>
-      <div>
-        <h5>Services</h5>
-        <ul>
-          <li><a href="#services">Web design</a></li>
-          <li><a href="#services">Hosting</a></li>
-          <li><a href="#services">Maintenance</a></li>
-          <li><a href="#services">SEO</a></li>
-          <li><a href="/templates/">Templates</a></li>
-        </ul>
+      <div class="fcol">
+        <h4>Websites</h4>
+        <a href="#web-build">Design &amp; build</a><a href="#web-landing">Landing pages</a>
+        <a href="#web-rescue">Site rescue</a><a href="#web-shop">Online shops</a>
+        <a href="#web-seo">SEO &amp; content</a><a href="#web-host">Hosting &amp; domains</a>
       </div>
-      <div>
-        <h5>Industries</h5>
-        <ul>
-          <li><a href="#industries">Real estate</a></li>
-          <li><a href="#industries">SMBs</a></li>
-          <li><a href="#industries">Startups</a></li>
-          <li><a href="#industries">Government</a></li>
-          <li><a href="#industries">NGOs</a></li>
-        </ul>
+      <div class="fcol">
+        <h4>Apps &amp; AI</h4>
+        <a href="#app-desktop">Desktop apps</a><a href="#app-tools">Internal tools</a>
+        <a href="#app-ai">AI assistants</a><a href="#app-auto">Automation</a>
+        <a href="#app-care">Care plans</a><a href="#app-support">Support &amp; training</a>
       </div>
-      <div>
-        <h5>Contact</h5>
-        <ul>
-          <li><a href="mailto:hellocompsilon@gmail.com">hellocompsilon@gmail.com</a></li>
-        </ul>
+      <div class="fcol">
+        <h4>Company</h4>
+        <a href="#work">Our work</a><a href="/templates/">Templates</a>
+        <a href="#industries">Industries</a><a href="#process">Process</a>
+        <a href="/quote">Get a quote</a><a href="#contact">Contact</a>
       </div>
     </div>
-    <div class="footer-bottom">
-      <div>© 2026 Ottoweb. All rights reserved.</div>
-      <div>
-        <a href="#" style="margin-right: 1.5rem;">Privacy</a>
-        <a href="#">Terms</a>
-      </div>
+    <div class="fbot">
+      <span>&copy; 2026 Ottoweb. Founded by Darshan Krishnappa. Manchester, UK.</span>
+      <div><a href="/quote">Get a quote</a><a href="#contact">Contact</a></div>
     </div>
   </div>
 </footer>
@@ -1214,6 +1452,37 @@
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
   else run();
 })();
+</script>
+
+<script>
+  /* nav dropdowns */
+  (function(){
+    var dds = Array.prototype.slice.call(document.querySelectorAll('[data-dd]'));
+    if (!dds.length) return;
+    function closeAll(except){
+      dds.forEach(function(d){
+        if (d === except) return;
+        d.classList.remove('open');
+        var b = d.querySelector('button'); if (b) b.setAttribute('aria-expanded','false');
+      });
+    }
+    dds.forEach(function(d){
+      var btn = d.querySelector('button');
+      btn.addEventListener('click', function(e){
+        e.stopPropagation();
+        var open = d.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(open));
+        closeAll(d);
+      });
+      if (window.matchMedia && matchMedia('(hover:hover)').matches){
+        d.addEventListener('mouseenter', function(){ closeAll(d); d.classList.add('open'); btn.setAttribute('aria-expanded','true'); });
+        d.addEventListener('mouseleave', function(){ d.classList.remove('open'); btn.setAttribute('aria-expanded','false'); });
+      }
+      d.querySelectorAll('.dd a').forEach(function(a){ a.addEventListener('click', function(){ closeAll(null); }); });
+    });
+    document.addEventListener('click', function(){ closeAll(null); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeAll(null); });
+  })();
 </script>
 </body>
 </html>
