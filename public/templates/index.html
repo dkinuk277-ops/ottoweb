@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Templates — Ottoweb</title>
 <meta name="description" content="Fifteen sample website templates across fifteen industries. Every page runs live — watch them slide through, then open any one and click through yourself.">
-<meta name="theme-color" content="#0A1428">
+<meta name="theme-color" content="#06121A">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0A1428; --bg-2:#0F1D38; --surface:rgba(255,255,255,.03); --surface-2:rgba(255,255,255,.06);
-    --accent:#F59E0B; --accent-hot:#FBBF24;
-    --text:#F0EDE4; --text-strong:#FFF9EC; --muted:#8B95A5; --muted-2:#6B7688;
+    --bg:#06121A; --bg-2:#0D1F2B; --surface:rgba(255,255,255,.03); --surface-2:rgba(255,255,255,.06);
+    --accent:#22D3EE; --accent-hot:#67E8F9;
+    --text:#E2EDF1; --text-strong:#F4FBFD; --muted:#7D939D; --muted-2:#5B6E77;
     --line:rgba(255,255,255,.08); --line-strong:rgba(255,255,255,.14);
     --fd:'Sora',sans-serif; --fb:'Inter',sans-serif; --fm:'JetBrains Mono',monospace;
   }
@@ -39,7 +39,7 @@
   /* ---------- Hero ---------- */
   header.hero{padding:clamp(3rem,7vw,5rem) 0 clamp(2rem,4vw,3rem);position:relative;overflow:hidden}
   header.hero::before{content:"";position:absolute;top:-220px;left:50%;width:760px;height:760px;transform:translateX(-50%);
-    background:radial-gradient(circle,rgba(245,158,11,.13) 0%,transparent 62%);pointer-events:none}
+    background:radial-gradient(circle,rgba(34,211,238,.13) 0%,transparent 62%);pointer-events:none}
   .eyebrow{font-family:var(--fm);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem}
   h1{font-family:var(--fd);font-size:clamp(2.1rem,5vw,3.4rem);font-weight:500;letter-spacing:-.03em;line-height:1.08;margin-bottom:1.2rem;color:var(--text-strong);max-width:20ch}
   h1 em{font-style:italic;color:var(--accent)}
@@ -81,7 +81,7 @@
   @media(max-width:720px){.lib{grid-template-columns:1fr 1fr}}
   @media(max-width:480px){.lib{grid-template-columns:1fr}}
   .lcard{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;transition:all .25s}
-  .lcard:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 18px 40px -22px rgba(245,158,11,.4)}
+  .lcard:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 18px 40px -22px rgba(34,211,238,.4)}
   .lshot{aspect-ratio:4/3;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
   .lshot .mini{position:absolute;inset:0;padding:9px}
   .lcard.locked .mini{filter:blur(3px) saturate(.5);opacity:.5}
@@ -89,7 +89,7 @@
   .lb{padding:1rem;display:flex;flex-direction:column;flex:1}
   .lb h3{font-family:var(--fd);font-size:1rem;font-weight:500;color:var(--text-strong);display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
   .lockpill{font-family:var(--fm);font-size:.56rem;font-weight:700;letter-spacing:.1em;color:var(--accent);
-    border:1px solid rgba(245,158,11,.4);background:rgba(245,158,11,.1);padding:1px 5px;border-radius:100px}
+    border:1px solid rgba(34,211,238,.4);background:rgba(34,211,238,.1);padding:1px 5px;border-radius:100px}
   .lsec{font-family:var(--fm);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:.25rem 0 .5rem}
   .lb p{font-size:.82rem;color:var(--muted);flex:1;line-height:1.55}
   .feats{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.7rem}
@@ -155,16 +155,16 @@
     border:5px solid transparent;border-top-color:var(--line-strong);opacity:0;pointer-events:none;z-index:30;transition:opacity .22s}
   .arrow:hover::after,.arrow.tipon::after{opacity:1;transform:translate(-50%,0)}
   .arrow:hover::before,.arrow.tipon::before{opacity:1}
-  .arrow.tipon{border-color:var(--accent);box-shadow:0 0 0 4px rgba(245,158,11,.12)}
+  .arrow.tipon{border-color:var(--accent);box-shadow:0 0 0 4px rgba(34,211,238,.12)}
   @media(max-width:620px){.arrow::after{white-space:normal;width:150px;text-align:center}}
   .stage{flex:1;min-width:0}
 
-  .win{border:1px solid var(--line-strong);border-radius:12px;overflow:hidden;background:#0D1526;
+  .win{border:1px solid var(--line-strong);border-radius:12px;overflow:hidden;background:#0A1A24;
     box-shadow:0 40px 90px -40px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.03)}
-  .bar{display:flex;align-items:center;gap:.8rem;padding:.65rem 1rem;background:#121C30;border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;gap:.8rem;padding:.65rem 1rem;background:#122838;border-bottom:1px solid var(--line)}
   .dots-os{display:flex;gap:6px;flex-shrink:0}
   .dots-os i{width:11px;height:11px;border-radius:50%;display:block}
-  .url{flex:1;background:#0A1428;border:1px solid var(--line);border-radius:5px;padding:.3rem .75rem;
+  .url{flex:1;background:#06121A;border:1px solid var(--line);border-radius:5px;padding:.3rem .75rem;
     font-family:var(--fm);font-size:.74rem;color:var(--muted);display:flex;align-items:center;gap:.45rem;min-width:0}
   .url svg{flex-shrink:0;color:#4ADE80}
   .url span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -174,20 +174,20 @@
   @media(max-width:620px){.live span{display:none}}
 
   /* page tabs inside the window chrome */
-  .ptabs{display:flex;gap:2px;padding:.45rem .55rem 0;background:#121C30;border-bottom:1px solid var(--line);overflow-x:auto;
+  .ptabs{display:flex;gap:2px;padding:.45rem .55rem 0;background:#122838;border-bottom:1px solid var(--line);overflow-x:auto;
     scrollbar-width:none}
   .ptabs::-webkit-scrollbar{display:none}
   .ptab{flex-shrink:0;display:flex;align-items:center;gap:.45rem;padding:.5rem .95rem;border-radius:6px 6px 0 0;
     font-family:var(--fm);font-size:.72rem;letter-spacing:.05em;color:var(--muted-2);background:transparent;border:none;
     border-bottom:2px solid transparent;cursor:pointer;transition:all .2s;white-space:nowrap}
   .ptab:hover{color:var(--text);background:rgba(255,255,255,.04)}
-  .ptab.on{color:var(--accent);background:#0D1526;border-bottom-color:var(--accent)}
+  .ptab.on{color:var(--accent);background:#0A1A24;border-bottom-color:var(--accent)}
   .ptab i{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.45;display:block}
   .ptab.on i{opacity:1}
   @media(max-width:560px){.ptab{padding:.42rem .7rem;font-size:.66rem}}
 
   /* sliding viewport */
-  .vp{position:relative;width:100%;aspect-ratio:16/9.6;overflow:hidden;background:#0A1428}
+  .vp{position:relative;width:100%;aspect-ratio:16/9.6;overflow:hidden;background:#06121A}
   .track{position:absolute;inset:0;display:flex;transition:transform .72s cubic-bezier(.65,.02,.2,1)}
   .slide{position:relative;flex:0 0 100%;height:100%;overflow:hidden;background:#fff}
   .slide iframe{position:absolute;top:0;left:0;width:1440px;height:900px;border:0;transform-origin:0 0;
@@ -234,7 +234,7 @@
   .sub-btn{display:inline-flex;align-items:center;gap:.55rem;background:var(--accent);color:var(--bg);border:none;
     padding:.8rem 1.6rem;border-radius:4px;font-family:var(--fm);font-size:.8rem;font-weight:700;letter-spacing:.08em;
     cursor:pointer;white-space:nowrap;transition:background .2s,transform .2s,box-shadow .2s;
-    box-shadow:0 14px 30px -14px rgba(245,158,11,.55)}
+    box-shadow:0 14px 30px -14px rgba(34,211,238,.55)}
   .sub-btn:hover{background:var(--accent-hot);transform:translateY(-2px)}
   .sub-btn:active{transform:translateY(0)}
   .sub-btn.done{background:transparent;border:1px solid #4ADE80;color:#4ADE80;box-shadow:none;cursor:default}
@@ -245,7 +245,7 @@
   @media(max-width:460px){.lib{grid-template-columns:1fr}}
   .ltile{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;
     display:flex;flex-direction:column;cursor:pointer;transition:all .25s}
-  .ltile:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 18px 40px -22px rgba(245,158,11,.4)}
+  .ltile:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 18px 40px -22px rgba(34,211,238,.4)}
   .ltile:hover .lb h3{color:var(--accent-hot)}
   .lshot{aspect-ratio:4/3;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
   .lshot .mini{position:absolute;inset:0;padding:9px;filter:blur(3px) saturate(.55);opacity:.5;transition:all .3s}
@@ -299,7 +299,7 @@
 
 <nav>
   <div class="wrap nav-in">
-    <a href="/" class="logo"><span class="badge" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 76 76"><circle cx="27" cy="38" r="10.5" fill="none" stroke="#0A1428" stroke-width="7"/><circle cx="49" cy="38" r="10.5" fill="none" stroke="#0A1428" stroke-width="7"/></svg></span> Otto<i>web</i></a>
+    <a href="/" class="logo"><span class="badge" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 76 76"><circle cx="27" cy="38" r="10.5" fill="none" stroke="#06121A" stroke-width="7"/><circle cx="49" cy="38" r="10.5" fill="none" stroke="#06121A" stroke-width="7"/></svg></span> Otto<i>web</i></a>
     <div class="nav-l">
       <a href="/#services">Services</a>
       <a href="/#industries">Industries</a>

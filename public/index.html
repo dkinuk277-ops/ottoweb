@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ottoweb — Professional websites, live in days</title>
 <meta name="description" content="AI-accelerated web design and hosting for small businesses, startups, real estate, manufacturers, government, and non-profits. Fast delivery. Tailored to what you actually need.">
-<meta name="theme-color" content="#0A1428">
+<meta name="theme-color" content="#06121A">
 <meta property="og:title" content="Ottoweb — Professional websites, live in days">
 <meta property="og:description" content="AI-accelerated web design and hosting. Discovery to launch in days, not months. Tailored, transparent, delivered.">
 <meta property="og:type" content="website">
@@ -15,17 +15,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0A1428;
-    --bg-2: #0F1D38;
+    --bg: #06121A;
+    --bg-2: #0D1F2B;
     --surface: rgba(255,255,255,0.03);
     --surface-2: rgba(255,255,255,0.06);
-    --accent: #F59E0B;
-    --accent-hot: #FBBF24;
+    --accent: #22D3EE;
+    --accent-hot: #67E8F9;
     --accent-glow: rgba(245, 158, 11, 0.15);
-    --text: #F0EDE4;
-    --text-strong: #FFF9EC;
-    --muted: #8B95A5;
-    --muted-2: #6B7688;
+    --text: #E2EDF1;
+    --text-strong: #F4FBFD;
+    --muted: #7D939D;
+    --muted-2: #5B6E77;
     --line: rgba(255,255,255,0.08);
     --line-strong: rgba(255,255,255,0.14);
     --success: #4ADE80;
@@ -391,6 +391,35 @@
   }
   .service-card p { color: var(--muted); font-size: 0.95rem; }
 
+  /* ---------- Work ---------- */
+  .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+  @media (max-width: 960px) { .work-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 620px) { .work-grid { grid-template-columns: 1fr; } }
+  .work-card {
+    display: flex; flex-direction: column;
+    border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+    background: var(--surface); text-decoration: none;
+    transition: border-color .25s, transform .25s, box-shadow .25s;
+  }
+  .work-card:hover { border-color: var(--accent); transform: translateY(-3px);
+    box-shadow: 0 24px 48px -28px rgba(34,211,238,.45); }
+  .work-shot { position: relative; aspect-ratio: 16 / 10; overflow: hidden;
+    background: var(--bg-2); border-bottom: 1px solid var(--line); }
+  .work-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center;
+    display: block; transition: transform .5s cubic-bezier(.2,.7,.3,1); }
+  .work-card:hover .work-shot img { transform: scale(1.04); }
+  .work-body { padding: 1.1rem 1.2rem 1.3rem; display: flex; flex-direction: column; gap: .4rem; flex: 1; }
+  .work-sector { font-family: var(--font-mono); font-size: .64rem; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--accent); }
+  .work-name { font-family: var(--font-display); font-size: 1.05rem; font-weight: 500;
+    color: var(--text-strong); letter-spacing: -.02em; }
+  .work-desc { font-size: .87rem; color: var(--muted); line-height: 1.5; flex: 1; }
+  .work-link { font-family: var(--font-mono); font-size: .66rem; letter-spacing: .1em;
+    color: var(--muted-2); margin-top: .55rem; }
+  .work-card:hover .work-link { color: var(--accent); }
+  .work-foot { margin-top: 2.2rem; display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; }
+  .work-foot span { font-size: .9rem; color: var(--muted); }
+
   /* ---------- Industries ---------- */
   .industries-grid {
     display: grid;
@@ -422,7 +451,7 @@
     content: ""; position: absolute; inset: 0;
     background: linear-gradient(to top, rgba(5,11,22,.93) 0%, rgba(5,11,22,.62) 28%, rgba(5,11,22,.20) 58%, rgba(5,11,22,.06) 100%);
   }
-  .ind-tile:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 22px 44px -26px rgba(245,158,11,.5); }
+  .ind-tile:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 22px 44px -26px rgba(34,211,238,.5); }
   .ind-tile:hover .shot { transform: scale(1.08); }
 
   .ind-ico {
@@ -433,7 +462,7 @@
     -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
     display: grid; place-items: center; color: #fff;
   }
-  .ind-tile:hover .ind-ico { background: rgba(245,158,11,.9); border-color: rgba(245,158,11,.9); color: #0A1428; }
+  .ind-tile:hover .ind-ico { background: rgba(34,211,238,.9); border-color: rgba(34,211,238,.9); color: #06121A; }
 
   .ind-name {
     position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 2;
@@ -721,7 +750,7 @@
 <nav class="nav">
   <div class="container nav-inner">
     <a href="#" class="logo">
-      <span class="logo-badge" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 76 76"><circle cx="27" cy="38" r="10.5" fill="none" stroke="#0A1428" stroke-width="7"/><circle cx="49" cy="38" r="10.5" fill="none" stroke="#0A1428" stroke-width="7"/></svg></span>
+      <span class="logo-badge" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 76 76"><circle cx="27" cy="38" r="10.5" fill="none" stroke="#06121A" stroke-width="7"/><circle cx="49" cy="38" r="10.5" fill="none" stroke="#06121A" stroke-width="7"/></svg></span>
       <span>Otto<i>web</i></span>
     </a>
     <button class="nav-toggle" aria-label="Toggle menu" onclick="document.getElementById('nav-links').classList.toggle('open')">
@@ -729,6 +758,7 @@
     </button>
     <div class="nav-links" id="nav-links">
       <a href="#services">Services</a>
+      <a href="#work">Work</a>
       <a href="#industries">Industries</a>
       <a href="/templates/">Templates</a>
       <a href="#process">Process</a>
@@ -804,6 +834,82 @@
 </section>
 
 <!-- ===== INDUSTRIES ===== -->
+<section id="work" class="pad">
+  <div class="container">
+    <div class="section-head">
+      <div data-rv="left">
+        <span class="eyebrow">Our work</span>
+        <h2 class="display">Built from scratch, not recoloured</h2>
+      </div>
+      <p class="lead" data-rv="right" data-rv-d="120">
+        Six sites we have built in house to show the range. Every one is live, clickable and working &mdash; open any of them and press the buttons. Client projects will appear here as they go live.
+      </p>
+    </div>
+
+    <div class="work-grid">
+      <a class="work-card" href="templates/meridian/index.html" target="_blank" rel="noopener" data-rv="up" data-rv-d="0">
+        <span class="work-shot"><img src="img/work/meridian.webp" width="900" height="563" loading="lazy" decoding="async" alt="Meridian demo site homepage"></span>
+        <span class="work-body">
+          <span class="work-sector">Real Estate &amp; Property</span>
+          <span class="work-name">Meridian</span>
+          <span class="work-desc">Listings grid, full property pages with floorplans, and enquiry capture.</span>
+          <span class="work-link">VIEW LIVE DEMO &#8599;</span>
+        </span>
+      </a>
+      <a class="work-card" href="templates/pulse/index.html" target="_blank" rel="noopener" data-rv="up" data-rv-d="70">
+        <span class="work-shot"><img src="img/work/pulse.webp" width="900" height="563" loading="lazy" decoding="async" alt="Pulse demo site homepage"></span>
+        <span class="work-body">
+          <span class="work-sector">Hospital &amp; Healthcare</span>
+          <span class="work-name">Pulse</span>
+          <span class="work-desc">Appointment booking flow, service pricing table and clinician profiles.</span>
+          <span class="work-link">VIEW LIVE DEMO &#8599;</span>
+        </span>
+      </a>
+      <a class="work-card" href="templates/forge/index.html" target="_blank" rel="noopener" data-rv="up" data-rv-d="140">
+        <span class="work-shot"><img src="img/work/forge.webp" width="900" height="563" loading="lazy" decoding="async" alt="Forge demo site homepage"></span>
+        <span class="work-body">
+          <span class="work-sector">Manufacturing &amp; Industrial</span>
+          <span class="work-name">Forge</span>
+          <span class="work-desc">Capability specs, parts catalogue and an RFQ form with drawing upload.</span>
+          <span class="work-link">VIEW LIVE DEMO &#8599;</span>
+        </span>
+      </a>
+      <a class="work-card" href="templates/civic/index.html" target="_blank" rel="noopener" data-rv="up" data-rv-d="0">
+        <span class="work-shot"><img src="img/work/civic.webp" width="900" height="563" loading="lazy" decoding="async" alt="Civic demo site homepage"></span>
+        <span class="work-body">
+          <span class="work-sector">Government &amp; Public Sector</span>
+          <span class="work-name">Civic</span>
+          <span class="work-desc">Built to WCAG 2.2 AA, with a service directory and multi-step applications.</span>
+          <span class="work-link">VIEW LIVE DEMO &#8599;</span>
+        </span>
+      </a>
+      <a class="work-card" href="templates/orbit/index.html" target="_blank" rel="noopener" data-rv="up" data-rv-d="70">
+        <span class="work-shot"><img src="img/work/orbit.webp" width="900" height="563" loading="lazy" decoding="async" alt="Orbit demo site homepage"></span>
+        <span class="work-body">
+          <span class="work-sector">Startups &amp; SaaS</span>
+          <span class="work-name">Orbit</span>
+          <span class="work-desc">Pricing tiers, feature comparison and a maintained changelog.</span>
+          <span class="work-link">VIEW LIVE DEMO &#8599;</span>
+        </span>
+      </a>
+      <a class="work-card" href="templates/market/index.html" target="_blank" rel="noopener" data-rv="up" data-rv-d="140">
+        <span class="work-shot"><img src="img/work/market.webp" width="900" height="563" loading="lazy" decoding="async" alt="Market demo site homepage"></span>
+        <span class="work-body">
+          <span class="work-sector">Retail &amp; E-commerce</span>
+          <span class="work-name">Market</span>
+          <span class="work-desc">Product grid with filters, detail pages and a slide-out basket.</span>
+          <span class="work-link">VIEW LIVE DEMO &#8599;</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="work-foot" data-rv="up">
+      <a class="btn btn-primary" href="templates/">SEE ALL 15 TEMPLATES</a>
+      <span>Or tell us what you need and we will build to it.</span>
+    </div>
+  </div>
+</section>
+
 <section id="industries" class="pad">
   <div class="container">
     <div class="section-head">
@@ -999,7 +1105,7 @@
     <div class="footer-inner">
       <div>
         <div class="logo">
-          <span class="logo-badge" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 76 76"><circle cx="27" cy="38" r="10.5" fill="none" stroke="#0A1428" stroke-width="7"/><circle cx="49" cy="38" r="10.5" fill="none" stroke="#0A1428" stroke-width="7"/></svg></span>
+          <span class="logo-badge" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 76 76"><circle cx="27" cy="38" r="10.5" fill="none" stroke="#06121A" stroke-width="7"/><circle cx="49" cy="38" r="10.5" fill="none" stroke="#06121A" stroke-width="7"/></svg></span>
           <span>Otto<i>web</i></span>
         </div>
         <p class="tagline">Professional websites, live in days — not months. AI-accelerated web design &amp; hosting from Manchester, UK.</p>

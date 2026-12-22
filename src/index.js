@@ -203,7 +203,7 @@ function customerEmailHtml(opts) {
     .map(function (r) {
       return (
         '<tr>' +
-        '<td style="padding:8px 0;color:#6B7688;font-size:13px;font-family:Arial,sans-serif;">' + esc(r[0]) + '</td>' +
+        '<td style="padding:8px 0;color:#5B6E77;font-size:13px;font-family:Arial,sans-serif;">' + esc(r[0]) + '</td>' +
         '<td style="padding:8px 0;color:#1a2332;font-size:14px;font-family:Arial,sans-serif;text-align:right;">' + esc(r[1]) + '</td>' +
         '</tr>'
       );
@@ -211,11 +211,11 @@ function customerEmailHtml(opts) {
     .join('');
 
   const planBlock = opts.plan
-    ? '<table width="100%" cellpadding="0" cellspacing="0" style="background:#0A1428;border-radius:6px;margin:0 0 28px;">' +
+    ? '<table width="100%" cellpadding="0" cellspacing="0" style="background:#06121A;border-radius:6px;margin:0 0 28px;">' +
       '<tr><td style="padding:24px;text-align:center;">' +
-      '<div style="color:#F59E0B;font-size:11px;letter-spacing:2px;font-family:Arial,sans-serif;text-transform:uppercase;margin-bottom:8px;">Your plan</div>' +
-      '<div style="color:#FFF9EC;font-size:24px;font-family:Georgia,serif;margin-bottom:6px;">' + esc(opts.plan) + '</div>' +
-      (opts.price ? '<div style="color:#F59E0B;font-size:20px;font-family:Arial,sans-serif;font-weight:bold;">' + esc(opts.price) + '</div>' : '') +
+      '<div style="color:#22D3EE;font-size:11px;letter-spacing:2px;font-family:Arial,sans-serif;text-transform:uppercase;margin-bottom:8px;">Your plan</div>' +
+      '<div style="color:#F4FBFD;font-size:24px;font-family:Georgia,serif;margin-bottom:6px;">' + esc(opts.plan) + '</div>' +
+      (opts.price ? '<div style="color:#22D3EE;font-size:20px;font-family:Arial,sans-serif;font-weight:bold;">' + esc(opts.price) + '</div>' : '') +
       '</td></tr></table>'
     : '';
 
@@ -227,17 +227,17 @@ function customerEmailHtml(opts) {
     '<tr><td align="center">' +
     '<table width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:8px;overflow:hidden;">' +
 
-    '<tr><td style="background:#0A1428;padding:24px;">' +
-    '<span style="color:#FFF9EC;font-size:18px;letter-spacing:4px;font-weight:bold;font-family:Arial,sans-serif;">OTTO</span>' +
-    '<span style="color:#F59E0B;font-size:18px;letter-spacing:4px;font-weight:bold;font-family:Arial,sans-serif;">WEB</span>' +
+    '<tr><td style="background:#06121A;padding:24px;">' +
+    '<span style="color:#F4FBFD;font-size:18px;letter-spacing:4px;font-weight:bold;font-family:Arial,sans-serif;">OTTO</span>' +
+    '<span style="color:#22D3EE;font-size:18px;letter-spacing:4px;font-weight:bold;font-family:Arial,sans-serif;">WEB</span>' +
     '</td></tr>' +
 
     '<tr><td style="padding:32px 28px 8px;">' +
-    '<h1 style="margin:0 0 14px;font-size:22px;font-family:Georgia,serif;color:#0A1428;font-weight:normal;">' + esc(opts.heading) + '</h1>' +
+    '<h1 style="margin:0 0 14px;font-size:22px;font-family:Georgia,serif;color:#06121A;font-weight:normal;">' + esc(opts.heading) + '</h1>' +
     '<p style="margin:0 0 24px;font-size:15px;line-height:1.65;color:#4a5568;font-family:Arial,sans-serif;">' + opts.intro + '</p>' +
     planBlock +
     (opts.indicative
-      ? '<table width="100%" cellpadding="0" cellspacing="0" style="background:#fdf6e9;border-left:3px solid #F59E0B;border-radius:4px;margin:0 0 26px;">' +
+      ? '<table width="100%" cellpadding="0" cellspacing="0" style="background:#fdf6e9;border-left:3px solid #22D3EE;border-radius:4px;margin:0 0 26px;">' +
         '<tr><td style="padding:14px 16px;color:#6b5a3a;font-size:13px;line-height:1.6;font-family:Arial,sans-serif;">' +
         '<strong>This is an indicative price, not a final quote.</strong> ' +
         'Every project is a little different, so we confirm the exact figure once we understand your requirements properly.' +
@@ -246,27 +246,27 @@ function customerEmailHtml(opts) {
     (opts.cta && opts.cta.url
       ? '<table width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 26px;">' +
         '<tr><td align="center" style="padding:4px 0 0;">' +
-        '<a href="' + esc(opts.cta.url) + '" style="display:inline-block;background:#F59E0B;color:#0A1428;text-decoration:none;' +
+        '<a href="' + esc(opts.cta.url) + '" style="display:inline-block;background:#22D3EE;color:#06121A;text-decoration:none;' +
         'padding:14px 30px;border-radius:5px;font-family:Arial,sans-serif;font-size:14px;font-weight:bold;letter-spacing:1px;">' +
         esc(opts.cta.label || 'GET A QUOTE') + '</a>' +
         (opts.cta.note
-          ? '<div style="margin-top:12px;font-size:13px;line-height:1.6;color:#6B7688;font-family:Arial,sans-serif;">' + opts.cta.note + '</div>'
+          ? '<div style="margin-top:12px;font-size:13px;line-height:1.6;color:#5B6E77;font-family:Arial,sans-serif;">' + opts.cta.note + '</div>'
           : '') +
         '</td></tr></table>'
       : '') +
     (rows
-      ? '<div style="font-size:11px;letter-spacing:2px;color:#6B7688;font-family:Arial,sans-serif;text-transform:uppercase;margin-bottom:6px;">' + esc(opts.rowsLabel || 'What you told us') + '</div>' +
+      ? '<div style="font-size:11px;letter-spacing:2px;color:#5B6E77;font-family:Arial,sans-serif;text-transform:uppercase;margin-bottom:6px;">' + esc(opts.rowsLabel || 'What you told us') + '</div>' +
         '<table width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #e8e8e4;margin-bottom:26px;">' + rows + '</table>'
       : '') +
     (opts.steps && opts.steps.length
-      ? '<div style="font-size:11px;letter-spacing:2px;color:#6B7688;font-family:Arial,sans-serif;text-transform:uppercase;margin-bottom:10px;">What happens next</div>' +
+      ? '<div style="font-size:11px;letter-spacing:2px;color:#5B6E77;font-family:Arial,sans-serif;text-transform:uppercase;margin-bottom:10px;">What happens next</div>' +
         '<table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:26px;">' +
         opts.steps
           .map(function (st, i) {
             return (
               '<tr>' +
               '<td width="26" valign="top" style="padding:0 0 12px;">' +
-              '<div style="width:20px;height:20px;border-radius:50%;background:#0A1428;color:#F59E0B;font-size:11px;font-weight:bold;text-align:center;line-height:20px;font-family:Arial,sans-serif;">' + (i + 1) + '</div>' +
+              '<div style="width:20px;height:20px;border-radius:50%;background:#06121A;color:#22D3EE;font-size:11px;font-weight:bold;text-align:center;line-height:20px;font-family:Arial,sans-serif;">' + (i + 1) + '</div>' +
               '</td>' +
               '<td valign="top" style="padding:0 0 12px 10px;color:#4a5568;font-size:14px;line-height:1.55;font-family:Arial,sans-serif;">' + esc(st) + '</td>' +
               '</tr>'
@@ -282,7 +282,7 @@ function customerEmailHtml(opts) {
 
     '<tr><td style="padding:16px 28px 32px;">' +
     '<p style="margin:0;font-size:13px;color:#8a94a6;font-family:Arial,sans-serif;line-height:1.6;">' +
-    'Ottoweb &middot; <a href="https://ottoweb.app" style="color:#B8823B;text-decoration:none;">ottoweb.app</a>' +
+    'Ottoweb &middot; <a href="https://ottoweb.app" style="color:#1BA7BD;text-decoration:none;">ottoweb.app</a>' +
     '</p></td></tr>' +
 
     '</table></td></tr></table></body></html>'
@@ -293,8 +293,8 @@ function customerEmailHtml(opts) {
 
 const BASE_CSS = `
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Inter',-apple-system,sans-serif;background:#0A1428;color:#F0EDE4;line-height:1.55;-webkit-font-smoothing:antialiased}
-  .badge{background:#F59E0B;width:24px;height:24px;border-radius:6px;display:inline-grid;place-items:center;vertical-align:middle;flex-shrink:0}.badge svg{display:block}.brand i,.logo i{font-style:normal;color:#F59E0B}
+  body{font-family:'Inter',-apple-system,sans-serif;background:#06121A;color:#E2EDF1;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .badge{background:#22D3EE;width:24px;height:24px;border-radius:6px;display:inline-grid;place-items:center;vertical-align:middle;flex-shrink:0}.badge svg{display:block}.brand i,.logo i{font-style:normal;color:#22D3EE}
   a{color:inherit}
 `;
 
@@ -306,15 +306,15 @@ function loginPage(error) {
 <style>${BASE_CSS}
   body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem}
   .card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:2.5rem;width:100%;max-width:400px}
-  h1{font-family:'Sora',sans-serif;font-size:1.35rem;font-weight:500;margin:1.25rem 0 1.75rem;color:#FFF9EC}
-  label{display:block;font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:#8B95A5;margin-bottom:.4rem}
-  input{width:100%;padding:.75rem .9rem;background:#0A1428;border:1px solid rgba(255,255,255,.14);border-radius:3px;color:#F0EDE4;font-family:'Inter',sans-serif;font-size:.95rem}
-  input:focus{outline:none;border-color:#F59E0B}
-  button{width:100%;margin-top:1.25rem;padding:.85rem;background:#F59E0B;color:#0A1428;border:none;border-radius:3px;font-weight:700;font-size:.95rem;cursor:pointer;font-family:'Inter',sans-serif}
+  h1{font-family:'Sora',sans-serif;font-size:1.35rem;font-weight:500;margin:1.25rem 0 1.75rem;color:#F4FBFD}
+  label{display:block;font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:#7D939D;margin-bottom:.4rem}
+  input{width:100%;padding:.75rem .9rem;background:#06121A;border:1px solid rgba(255,255,255,.14);border-radius:3px;color:#E2EDF1;font-family:'Inter',sans-serif;font-size:.95rem}
+  input:focus{outline:none;border-color:#22D3EE}
+  button{width:100%;margin-top:1.25rem;padding:.85rem;background:#22D3EE;color:#06121A;border:none;border-radius:3px;font-weight:700;font-size:.95rem;cursor:pointer;font-family:'Inter',sans-serif}
   .err{margin-top:1rem;padding:.7rem;background:rgba(248,113,113,.1);border:1px solid #F87171;border-radius:3px;color:#F87171;font-size:.85rem;text-align:center}
 </style></head><body>
 <form class="card" method="POST" action="/admin/login">
-  <span class="badge" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 76 76"><circle cx="27" cy="38" r="10.5" fill="none" stroke="#0A1428" stroke-width="7"/><circle cx="49" cy="38" r="10.5" fill="none" stroke="#0A1428" stroke-width="7"/></svg></span>
+  <span class="badge" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 76 76"><circle cx="27" cy="38" r="10.5" fill="none" stroke="#06121A" stroke-width="7"/><circle cx="49" cy="38" r="10.5" fill="none" stroke="#06121A" stroke-width="7"/></svg></span>
   <h1>Admin console</h1>
   <label for="p">Password</label>
   <input id="p" type="password" name="password" required autofocus>
@@ -409,49 +409,49 @@ function adminPage(rows) {
 <style>${BASE_CSS}
   .wrap{max-width:900px;margin:0 auto;padding:2.5rem 1.5rem 4rem}
   header{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding-bottom:1.5rem;border-bottom:1px solid rgba(255,255,255,.08)}
-  .brand{display:flex;align-items:center;gap:.55rem;font-family:'Sora',sans-serif;font-weight:600;font-size:1.1rem;color:#FFF9EC}
-  .logout{font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:.06em;color:#8B95A5;text-decoration:none;border:1px solid rgba(255,255,255,.14);padding:.45rem .8rem;border-radius:3px}
-  .logout:hover{color:#F59E0B;border-color:#F59E0B}
-  h1{font-family:'Sora',sans-serif;font-size:2rem;font-weight:500;letter-spacing:-.02em;color:#FFF9EC;margin:2rem 0 .35rem}
-  .sub{font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:.08em;color:#8B95A5;text-transform:uppercase;margin-bottom:2rem}
+  .brand{display:flex;align-items:center;gap:.55rem;font-family:'Sora',sans-serif;font-weight:600;font-size:1.1rem;color:#F4FBFD}
+  .logout{font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:.06em;color:#7D939D;text-decoration:none;border:1px solid rgba(255,255,255,.14);padding:.45rem .8rem;border-radius:3px}
+  .logout:hover{color:#22D3EE;border-color:#22D3EE}
+  h1{font-family:'Sora',sans-serif;font-size:2rem;font-weight:500;letter-spacing:-.02em;color:#F4FBFD;margin:2rem 0 .35rem}
+  .sub{font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:.08em;color:#7D939D;text-transform:uppercase;margin-bottom:2rem}
   .item{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:5px;margin-bottom:.5rem;overflow:hidden}
-  .item.is-new{border-left:3px solid #F59E0B}
+  .item.is-new{border-left:3px solid #22D3EE}
   .item[open]{background:rgba(255,255,255,.05)}
   summary{list-style:none;cursor:pointer;padding:.85rem 1.1rem;display:flex;align-items:center;gap:.75rem;user-select:none}
   summary::-webkit-details-marker{display:none}
   summary:hover{background:rgba(255,255,255,.03)}
-  .chev{color:#6B7688;font-size:.8rem;transition:transform .15s;flex-shrink:0}
-  .item[open] .chev{transform:rotate(90deg);color:#F59E0B}
+  .chev{color:#5B6E77;font-size:.8rem;transition:transform .15s;flex-shrink:0}
+  .item[open] .chev{transform:rotate(90deg);color:#22D3EE}
   .sum-main{flex:1;min-width:0;display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
-  .sum-name{font-family:'Sora',sans-serif;font-size:.97rem;color:#FFF9EC;font-weight:500}
-  .sum-line{color:#6B7688;font-size:.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-  .sum-date{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:#6B7688;flex-shrink:0}
+  .sum-name{font-family:'Sora',sans-serif;font-size:.97rem;color:#F4FBFD;font-weight:500}
+  .sum-line{color:#5B6E77;font-size:.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .sum-date{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:#5B6E77;flex-shrink:0}
   .kind{font-family:'JetBrains Mono',monospace;font-size:.58rem;font-weight:700;letter-spacing:.1em;padding:2px 5px;border-radius:2px;flex-shrink:0}
-  .kind-quote{background:rgba(245,158,11,.15);color:#F59E0B;border:1px solid rgba(245,158,11,.4)}
-  .kind-contact{background:rgba(255,255,255,.07);color:#8B95A5;border:1px solid rgba(255,255,255,.14)}
+  .kind-quote{background:rgba(34,211,238,.15);color:#22D3EE;border:1px solid rgba(34,211,238,.4)}
+  .kind-contact{background:rgba(255,255,255,.07);color:#7D939D;border:1px solid rgba(255,255,255,.14)}
   .kind-unlock{background:rgba(56,189,248,.14);color:#38BDF8;border:1px solid rgba(56,189,248,.4)}
-  .tag{background:#F59E0B;color:#0A1428;font-family:'JetBrains Mono',monospace;font-size:.58rem;font-weight:700;padding:2px 5px;border-radius:2px;letter-spacing:.08em;flex-shrink:0}
+  .tag{background:#22D3EE;color:#06121A;font-family:'JetBrains Mono',monospace;font-size:.58rem;font-weight:700;padding:2px 5px;border-radius:2px;letter-spacing:.08em;flex-shrink:0}
   .body{padding:0 1.1rem 1.1rem;border-top:1px solid rgba(255,255,255,.06);margin-top:.2rem}
   .contactbar{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;padding:.85rem 0}
-  .contactbar a{color:#8B95A5;text-decoration:none;font-size:.86rem}
-  .contactbar a:hover{color:#F59E0B}
+  .contactbar a{color:#7D939D;text-decoration:none;font-size:.86rem}
+  .contactbar a:hover{color:#22D3EE}
   .full-date{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:#4a5568;margin-left:auto}
   .item-desc{font-size:.92rem;color:#C9CFD9;white-space:pre-wrap;padding:.9rem 1rem;background:rgba(0,0,0,.2);border-radius:4px;margin-bottom:.9rem}
   .details{margin-bottom:.9rem}
   .d-row{display:flex;justify-content:space-between;gap:1rem;padding:.35rem 0;font-size:.85rem;border-bottom:1px solid rgba(255,255,255,.05)}
   .d-row:last-child{border-bottom:none}
-  .d-k{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:#6B7688;flex-shrink:0}
+  .d-k{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:#5B6E77;flex-shrink:0}
   .d-v{color:#C9CFD9;text-align:right}
   .item-actions{display:flex;gap:.5rem}
-  .ghost{background:transparent;border:1px solid rgba(255,255,255,.14);color:#8B95A5;padding:.4rem .75rem;border-radius:3px;font-size:.76rem;font-family:'JetBrains Mono',monospace;cursor:pointer}
-  .ghost:hover{border-color:#F59E0B;color:#F59E0B}
+  .ghost{background:transparent;border:1px solid rgba(255,255,255,.14);color:#7D939D;padding:.4rem .75rem;border-radius:3px;font-size:.76rem;font-family:'JetBrains Mono',monospace;cursor:pointer}
+  .ghost:hover{border-color:#22D3EE;color:#22D3EE}
   .ghost.danger:hover{border-color:#F87171;color:#F87171}
   @media(max-width:560px){.sum-line{display:none}}
-  .empty{padding:3rem;text-align:center;color:#6B7688;border:1px dashed rgba(255,255,255,.12);border-radius:5px}
+  .empty{padding:3rem;text-align:center;color:#5B6E77;border:1px dashed rgba(255,255,255,.12);border-radius:5px}
 </style></head><body>
   <div class="wrap">
     <header>
-      <div class="brand"><span class="badge" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 76 76"><circle cx="27" cy="38" r="10.5" fill="none" stroke="#0A1428" stroke-width="7"/><circle cx="49" cy="38" r="10.5" fill="none" stroke="#0A1428" stroke-width="7"/></svg></span><span>Otto<i>web</i></span></div>
+      <div class="brand"><span class="badge" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 76 76"><circle cx="27" cy="38" r="10.5" fill="none" stroke="#06121A" stroke-width="7"/><circle cx="49" cy="38" r="10.5" fill="none" stroke="#06121A" stroke-width="7"/></svg></span><span>Otto<i>web</i></span></div>
       <div style="display:flex;gap:.5rem">
         <a class="logout" href="/admin/test-email">TEST EMAIL</a>
         <a class="logout" href="/admin/logout">SIGN OUT</a>
@@ -957,7 +957,7 @@ export default {
                 ],
                 closing:
                   'They have been told we will contact them to understand their requirements in full. ' +
-                  'Also stored at <a href="https://ottoweb.app/admin" style="color:#B8823B;text-decoration:none;">ottoweb.app/admin</a>.'
+                  'Also stored at <a href="https://ottoweb.app/admin" style="color:#1BA7BD;text-decoration:none;">ottoweb.app/admin</a>.'
               })
             }
           )
@@ -1110,7 +1110,7 @@ export default {
               );
             })
             .join('')
-        : '<p style="color:#6B7688;font-size:.9rem;">No send attempts recorded yet.</p>';
+        : '<p style="color:#5B6E77;font-size:.9rem;">No send attempts recorded yet.</p>';
 
       return html(
         '<!DOCTYPE html><html><head><meta charset="UTF-8">' +
@@ -1119,26 +1119,26 @@ export default {
           '<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">' +
           '<style>' + BASE_CSS +
           '.wrap{max-width:720px;margin:0 auto;padding:3rem 1.5rem}' +
-          'h1{font-family:Sora,sans-serif;font-weight:500;font-size:1.6rem;color:#FFF9EC;margin:1.25rem 0 1.5rem}' +
+          'h1{font-family:Sora,sans-serif;font-weight:500;font-size:1.6rem;color:#F4FBFD;margin:1.25rem 0 1.5rem}' +
           '.box{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:5px;padding:1.4rem;margin-bottom:1.25rem}' +
           '.d-row{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;font-size:.88rem;border-bottom:1px solid rgba(255,255,255,.06)}' +
           '.d-row:last-child{border-bottom:none}' +
-          '.d-k{font-family:JetBrains Mono,monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#6B7688}' +
+          '.d-k{font-family:JetBrains Mono,monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#5B6E77}' +
           '.d-v{color:#C9CFD9;text-align:right;word-break:break-all}' +
           '.good{border-color:#4ADE80;color:#4ADE80}.bad{border-color:#F87171;color:#F87171}' +
           '.res{padding:1.1rem 1.3rem;border-radius:5px;border:1px solid;font-size:.9rem;line-height:1.6;word-break:break-word}' +
-          'a.back{font-family:JetBrains Mono,monospace;font-size:.78rem;color:#8B95A5;text-decoration:none}' +
-          'a.back:hover{color:#F59E0B}' +
+          'a.back{font-family:JetBrains Mono,monospace;font-size:.78rem;color:#7D939D;text-decoration:none}' +
+          'a.back:hover{color:#22D3EE}' +
           '.logrow{border:1px solid rgba(255,255,255,.08);border-radius:4px;padding:.8rem 1rem;margin-bottom:.6rem;font-family:Arial,sans-serif}' +
           '.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px}' +
           '.dot.ok{background:#4ADE80}.dot.no{background:#F87171}' +
-          '.to{color:#F0EDE4;font-size:.88rem}' +
-          '.subj{color:#8B95A5;font-size:.8rem;margin:.25rem 0 0 16px}' +
-          '.det{color:#6B7688;font-size:.72rem;margin:.3rem 0 0 16px;word-break:break-all;font-family:JetBrains Mono,monospace}' +
+          '.to{color:#E2EDF1;font-size:.88rem}' +
+          '.subj{color:#7D939D;font-size:.8rem;margin:.25rem 0 0 16px}' +
+          '.det{color:#5B6E77;font-size:.72rem;margin:.3rem 0 0 16px;word-break:break-all;font-family:JetBrains Mono,monospace}' +
           '.when{color:#4a5568;font-size:.7rem;margin:.3rem 0 0 16px;font-family:JetBrains Mono,monospace}' +
-          'h2{font-family:Sora,sans-serif;font-weight:500;font-size:1.1rem;color:#FFF9EC;margin:2rem 0 1rem}' +
+          'h2{font-family:Sora,sans-serif;font-weight:500;font-size:1.1rem;color:#F4FBFD;margin:2rem 0 1rem}' +
           '</style></head><body><div class="wrap">' +
-          '<span class="badge" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 76 76"><circle cx="27" cy="38" r="10.5" fill="none" stroke="#0A1428" stroke-width="7"/><circle cx="49" cy="38" r="10.5" fill="none" stroke="#0A1428" stroke-width="7"/></svg></span><h1>Email test</h1>' +
+          '<span class="badge" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 76 76"><circle cx="27" cy="38" r="10.5" fill="none" stroke="#06121A" stroke-width="7"/><circle cx="49" cy="38" r="10.5" fill="none" stroke="#06121A" stroke-width="7"/></svg></span><h1>Email test</h1>' +
           '<div class="box">' + rows + '</div>' +
           '<div class="res ' + (result && result.ok ? 'good' : 'bad') + '">' +
           (result && result.ok

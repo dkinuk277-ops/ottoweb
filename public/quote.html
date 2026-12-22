@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Get a quote — Ottoweb</title>
 <meta name="description" content="Answer seven quick questions and see indicative pricing for your website build. Fixed quote confirmed within 24 hours.">
-<meta name="theme-color" content="#0A1428">
+<meta name="theme-color" content="#06121A">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0A1428; --bg-2:#0F1D38;
+    --bg:#06121A; --bg-2:#0D1F2B;
     --surface:rgba(255,255,255,.03); --surface-2:rgba(255,255,255,.06);
-    --accent:#F59E0B; --accent-hot:#FBBF24;
-    --text:#F0EDE4; --text-strong:#FFF9EC;
-    --muted:#8B95A5; --muted-2:#6B7688;
+    --accent:#22D3EE; --accent-hot:#67E8F9;
+    --text:#E2EDF1; --text-strong:#F4FBFD;
+    --muted:#7D939D; --muted-2:#5B6E77;
     --line:rgba(255,255,255,.08); --line-strong:rgba(255,255,255,.14);
     --font-display:'Sora',sans-serif; --font-body:'Inter',sans-serif; --font-mono:'JetBrains Mono',monospace;
   }
@@ -50,7 +50,7 @@
 
   .opt{display:flex;align-items:flex-start;gap:.85rem;padding:1.05rem 1.15rem;background:var(--surface);border:1px solid var(--line);border-radius:5px;cursor:pointer;transition:border-color .18s,background .18s;text-align:left}
   .opt:hover{border-color:var(--line-strong);background:var(--surface-2)}
-  .opt.selected{border-color:var(--accent);background:rgba(245,158,11,.07)}
+  .opt.selected{border-color:var(--accent);background:rgba(34,211,238,.07)}
   .opt-mark{flex-shrink:0;width:18px;height:18px;border:1.5px solid var(--line-strong);border-radius:50%;margin-top:2px;position:relative;transition:border-color .18s}
   .opt.multi .opt-mark{border-radius:3px}
   .opt.selected .opt-mark{border-color:var(--accent)}
@@ -70,7 +70,7 @@
   .field-error{display:none;color:#F87171;font-size:.82rem;margin-top:.45rem}
   .field-error.show{display:block}
   .contact-screen{text-align:center;max-width:560px;margin:0 auto;padding:1rem 0 2rem}
-  .contact-icon{width:56px;height:56px;margin:0 auto 1.5rem;border-radius:50%;background:rgba(245,158,11,.1);border:1px solid var(--accent);display:flex;align-items:center;justify-content:center;color:var(--accent)}
+  .contact-icon{width:56px;height:56px;margin:0 auto 1.5rem;border-radius:50%;background:rgba(34,211,238,.1);border:1px solid var(--accent);display:flex;align-items:center;justify-content:center;color:var(--accent)}
   .contact-screen h2{margin-bottom:.85rem}
   .contact-screen p{color:var(--muted);font-size:.97rem;line-height:1.65;margin-bottom:1.5rem}
   .contact-recap{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:1.25rem 1.4rem;margin-bottom:1.75rem}
@@ -105,7 +105,7 @@
   .plan.dim:hover{opacity:1;transition:opacity .2s}
 
   .plan{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1.45rem;display:flex;flex-direction:column;position:relative}
-  .plan.rec{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 14px 44px -14px rgba(245,158,11,.35);background:rgba(245,158,11,.04)}
+  .plan.rec{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 14px 44px -14px rgba(34,211,238,.35);background:rgba(34,211,238,.04)}
   .rec-tag{position:absolute;top:-11px;left:1.45rem;background:var(--accent);color:var(--bg);font-family:var(--font-mono);font-size:.62rem;font-weight:700;letter-spacing:.12em;padding:3px 9px;border-radius:2px;white-space:nowrap}
   .plan-name{font-family:var(--font-display);font-size:1.3rem;font-weight:500;color:var(--text-strong);letter-spacing:-.015em}
   .plan-scale{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);margin-top:.35rem}
@@ -120,7 +120,7 @@
   .plan-feats li.extra{color:var(--accent-hot)}
   .plan-cta{width:100%;justify-content:center}
 
-  .plan-confirm{display:none;padding:1.1rem 1.4rem;background:rgba(245,158,11,.08);border:1px solid var(--accent);border-radius:5px;color:var(--text);font-size:.92rem;margin-bottom:1.5rem;text-align:center;line-height:1.6}
+  .plan-confirm{display:none;padding:1.1rem 1.4rem;background:rgba(34,211,238,.08);border:1px solid var(--accent);border-radius:5px;color:var(--text);font-size:.92rem;margin-bottom:1.5rem;text-align:center;line-height:1.6}
   .plan-confirm.show{display:block;animation:fade .3s ease}
   .plan-cta:disabled{opacity:.5;cursor:default}
   .result-note{padding:1.2rem 1.4rem;background:var(--surface);border-left:3px solid var(--accent);border-radius:2px;font-size:.9rem;color:var(--muted);margin-bottom:1.5rem;line-height:1.6}
@@ -134,7 +134,7 @@
 <div class="wrap" id="wrap">
   <header>
     <a href="/" class="home-link">
-      <span class="badge" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 76 76"><circle cx="27" cy="38" r="10.5" fill="none" stroke="#0A1428" stroke-width="7"/><circle cx="49" cy="38" r="10.5" fill="none" stroke="#0A1428" stroke-width="7"/></svg></span>
+      <span class="badge" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 76 76"><circle cx="27" cy="38" r="10.5" fill="none" stroke="#06121A" stroke-width="7"/><circle cx="49" cy="38" r="10.5" fill="none" stroke="#06121A" stroke-width="7"/></svg></span>
       <span class="brand">Instaweb</span>
     </a>
     <a href="/" class="back-home">← Back to site</a>
