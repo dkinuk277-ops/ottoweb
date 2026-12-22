@@ -294,7 +294,7 @@ function customerEmailHtml(opts) {
 const BASE_CSS = `
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Inter',-apple-system,sans-serif;background:#06121A;color:#E2EDF1;line-height:1.55;-webkit-font-smoothing:antialiased}
-  .badge{background:#22D3EE;width:24px;height:24px;border-radius:6px;display:inline-grid;place-items:center;vertical-align:middle;flex-shrink:0}.badge svg{display:block}.brand i,.logo i{font-style:normal;color:#22D3EE}
+  .badge{background:#22D3EE;width:24px;height:24px;border-radius:6px;display:inline-grid;place-items:center;vertical-align:middle;flex-shrink:0;font-size:.74rem;color:#04131A;font-family:Sora,Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.055em;line-height:1;text-transform:lowercase;font-style:normal}.brand i,.logo i{font-style:normal;color:#22D3EE}
   a{color:inherit}
 `;
 

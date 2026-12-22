@@ -159,6 +159,14 @@
     letter-spacing: -0.01em;
   }
   .logo-badge {
+    color:#04131A;
+    font-family:Sora,Inter,system-ui,sans-serif;
+    font-weight:700;
+    letter-spacing:-.055em;
+    line-height:1;
+    text-transform:lowercase;
+    font-style:normal;
+    font-size: .8rem;
     background: var(--accent);
     width: 26px;
     height: 26px;
@@ -875,6 +883,12 @@
   .fcol a{display:block;font-size:.86rem;color:var(--muted);padding:.22rem 0;text-decoration:none;transition:color .18s}
   .fcol a:hover{color:var(--accent)}
   .fbrand b{font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--text-strong);letter-spacing:-.03em}
+  .fmark{display:inline-flex;align-items:center;gap:.55rem;text-decoration:none;font-family:var(--font-display);
+    font-size:1.1rem;font-weight:700;color:var(--text-strong);letter-spacing:-.03em}
+  .fmark .fm-tile{background:var(--accent);width:26px;height:26px;border-radius:7px;display:inline-grid;place-items:center;
+    flex-shrink:0;font-size:.8rem;color:#04131A;font-family:Sora,Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.055em;line-height:1;text-transform:lowercase;font-style:normal}
+  .fmark i{font-style:normal;color:var(--accent)}
+  .fmark:hover .fm-tile{background:var(--accent-hot)}
   .fbrand p{font-size:.85rem;color:var(--muted);margin:.5rem 0 .8rem;max-width:34ch}
   .fbrand span{font-family:var(--font-mono);font-size:.76rem;color:var(--accent)}
   .fbot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:2rem;padding-top:1.3rem;
@@ -1409,7 +1423,7 @@
   <div class="container">
     <div class="fgrid">
       <div class="fcol fbrand">
-        <b>Ottoweb</b>
+        <a class="fmark" href="/"><span class="fm-tile" aria-hidden="true">ow</span>Otto<i>web</i></a>
         <p>AI-powered websites and apps, delivered in days. Built in Manchester, working across the UK and India.</p>
         <span>hellocompsilon@gmail.com</span>
         <span style="display:block;margin-top:.3rem"><a href="https://wa.me/919686776664?text=Hi%20Ottoweb%2C%20I%27d%20like%20to%20talk%20about%20a%20website%20or%20app%20for%20my%20business." target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">+91 96867 76664</a> · WhatsApp</span>

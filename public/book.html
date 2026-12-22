@@ -39,7 +39,7 @@
   .logo{display:flex;align-items:center;gap:.55rem;font-family:var(--font-display);font-size:1.15rem;
     font-weight:700;color:var(--text-strong);letter-spacing:-.03em}
   .logo i{font-style:normal;color:var(--accent)}
-  .logo-badge{background:var(--accent);width:26px;height:26px;border-radius:7px;display:inline-grid;place-items:center;flex-shrink:0}
+  .logo-badge{background:var(--accent);width:26px;height:26px;border-radius:7px;display:inline-grid;place-items:center;flex-shrink:0;font-size:.8rem;color:#04131A;font-family:Sora,Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.055em;line-height:1;text-transform:lowercase;font-style:normal}
   .back{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.1em;color:var(--muted)}
   .back:hover{color:var(--accent)}
 
@@ -74,6 +74,16 @@
   .alt a:hover{color:var(--accent)}
   .alt a svg{color:var(--accent)}
   .alt a.w svg{color:#25D366}
+
+  .site-foot{border-top:1px solid var(--line,#1B2F3C);background:var(--bg-2,#0D1F2B);margin-top:3rem;padding:2rem 0}
+  .sf-in{max-width:1100px;margin:0 auto;padding:0 1.2rem;display:flex;align-items:center;justify-content:space-between;
+    gap:1rem;flex-wrap:wrap;font-size:.78rem;color:var(--muted-2,#5B6E77)}
+  .fmark{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;font-family:Sora,sans-serif;
+    font-size:1rem;font-weight:700;color:var(--text-strong,#F4FBFD);letter-spacing:-.03em}
+  .fmark i{font-style:normal;color:var(--accent,#22D3EE)}
+  .sf-in a{color:var(--muted-2,#5B6E77);text-decoration:none}
+  .sf-in a:hover{color:var(--accent,#22D3EE)}
+  .sf-in .fmark:hover{color:var(--text-strong,#F4FBFD)}
 </style>
 </head>
 <body>
@@ -163,5 +173,12 @@ var CAL_LINK = "darshank123-hlmxey/30min";
   });
 })();
 </script>
+<footer class="site-foot">
+  <div class="sf-in">
+    <a class="fmark" href="/"><span class="logo-badge" aria-hidden="true">ow</span><span>Otto<i>web</i></span></a>
+    <span>&copy; 2026 Ottoweb &middot; Manchester, UK</span>
+    <span><a href="/">Home</a> &middot; <a href="/templates">Work</a> &middot; <a href="/book">Book a call</a> &middot; <a href="/quote">Get a quote</a></span>
+  </div>
+</footer>
 </body>
 </html>
