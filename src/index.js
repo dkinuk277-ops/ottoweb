@@ -471,6 +471,13 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname;
 
+    /* ---- Old brand: send everything to ottoweb.app, keeping the path ---- */
+    if (url.hostname === 'dkinstaweb.com' || url.hostname === 'www.dkinstaweb.com') {
+      url.hostname = 'ottoweb.app';
+      url.protocol = 'https:';
+      return Response.redirect(url.toString(), 301);
+    }
+
     /* ---- Contact form (homepage) ---- */
     if (path === '/api/contact' && request.method === 'POST') {
       try {
