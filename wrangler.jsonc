@@ -9,8 +9,8 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "dkinstaweb",
-      "database_id": "f88b4adc-b7f3-487f-be28-cb8a37a3d02a"
+      "database_name": "ottoweb",
+      "database_id": "173ed274-2d21-43d8-a377-38ebc5b245ea"
     }
   ],
   "observability": {
