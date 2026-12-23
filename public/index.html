@@ -437,6 +437,52 @@
   .work-foot span { font-size: .9rem; color: var(--muted); }
 
   /* ---------- Industries ---------- */
+
+  /* ---- industries carousel ---- */
+  .iccar{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);
+    aspect-ratio:21/9;min-height:420px;margin-bottom:2.6rem;background:var(--panel);isolation:isolate}
+  .icslide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .85s ease,visibility .85s}
+  .icslide.is-on{opacity:1;visibility:visible}
+  .icbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    transform:scale(1.06);transition:transform 8s linear}
+  .icslide.is-on .icbg{transform:scale(1)}
+  .icscrim{position:absolute;inset:0;
+    background:linear-gradient(90deg,rgba(6,18,26,.95) 0%,rgba(6,18,26,.82) 42%,rgba(6,18,26,.34) 74%,rgba(6,18,26,.5) 100%),
+               linear-gradient(0deg,rgba(6,18,26,.9) 0%,transparent 52%)}
+  .icin{position:absolute;left:clamp(1.3rem,4vw,3rem);right:clamp(1.3rem,4vw,3rem);
+    bottom:clamp(4.6rem,9vh,5.6rem);max-width:min(560px,86%)}
+  .icnum{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.16em;color:var(--accent)}
+  .icnum i{font-style:normal;color:var(--muted)}
+  .icin h3{font-family:var(--font-display);font-weight:700;letter-spacing:-.035em;line-height:1.05;
+    font-size:clamp(1.6rem,3.6vw,2.6rem);color:#fff;margin:.5rem 0 .7rem}
+  .icin p{font-size:clamp(.9rem,1.3vw,1rem);line-height:1.6;color:#C3D4DB;max-width:50ch}
+  .ic-cta{margin-top:1.3rem}
+  .icctr{position:absolute;left:clamp(1.3rem,4vw,3rem);right:clamp(1.3rem,4vw,3rem);
+    bottom:clamp(1.1rem,2.4vh,1.6rem);display:flex;align-items:center;gap:1rem;z-index:3}
+  .icdots{display:flex;gap:7px;flex:1;min-width:0}
+  .icdot{flex:1 1 0;height:3px;border:0;padding:0;cursor:pointer;border-radius:4px;
+    background:rgba(226,237,241,.22);position:relative;overflow:hidden}
+  .icdot:hover{background:rgba(226,237,241,.42)}
+  .icfill{position:absolute;inset:0;width:0;background:var(--accent);border-radius:4px}
+  .icdot.is-done .icfill{width:100%}
+  .icdot.is-on .icfill{animation:icgrow 5200ms linear forwards}
+  .iccar.is-paused .icdot.is-on .icfill{animation-play-state:paused}
+  @keyframes icgrow{to{width:100%}}
+  .icnav{display:flex;gap:.4rem;flex-shrink:0}
+  .icbtn{width:36px;height:36px;border-radius:10px;cursor:pointer;color:#fff;
+    border:1px solid rgba(255,255,255,.22);background:rgba(10,26,36,.6);
+    display:grid;place-items:center;transition:.2s;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .icbtn:hover{border-color:var(--accent);color:var(--accent)}
+  .ic-gridlead{font-size:.88rem;color:var(--muted);margin:0 0 1rem}
+  @media (max-width:760px){
+    .iccar{aspect-ratio:4/5;min-height:0;max-height:76svh}
+    .icin{bottom:4.2rem;max-width:100%}
+    .icscrim{background:linear-gradient(0deg,rgba(6,18,26,.95) 8%,rgba(6,18,26,.55) 46%,rgba(6,18,26,.3) 100%)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .icslide{transition:none}.icbg{transition:none;transform:none}.icdot.is-on .icfill{animation:none;width:100%}
+  }
+
   .industries-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -457,6 +503,7 @@
     text-decoration: none;
     transition: border-color .25s, transform .25s, box-shadow .25s;
   }
+  .ind-tile img.shot { object-fit: cover; }
   .ind-tile .shot {
     position: absolute; inset: 0;
     background-size: cover; background-position: center;
@@ -1251,54 +1298,147 @@
       </p>
     </div>
 
+
+    <div class="iccar" id="iccar" aria-roledescription="carousel" aria-label="Industries we serve" data-rv="up">
+      <article class="icslide is-on" data-i="0" aria-roledescription="slide" aria-label="1 of 6">
+        <img class="icbg" src="img/industries/real-estate.webp" alt=""
+          srcset="img/industries/real-estate-860.webp 860w, img/industries/real-estate.webp 1344w" sizes="100vw"
+          loading="eager" decoding="async" fetchpriority="high">
+        <span class="icscrim"></span>
+        <div class="icin">
+          <span class="icnum">01 <i>/</i> 06</span>
+          <h3>Real Estate &amp; Property</h3>
+          <p>Listings that load fast, galleries that sell the space, and enquiry forms that reach your phone before the viewer leaves the page.</p>
+          <a class="btn btn-primary ic-cta" href="/quote">Get a price for this sector</a>
+        </div>
+      </article>
+      <article class="icslide" data-i="1" aria-roledescription="slide" aria-label="2 of 6" aria-hidden="true">
+        <img class="icbg" src="img/industries/small-business.webp" alt=""
+          srcset="img/industries/small-business-860.webp 860w, img/industries/small-business.webp 1344w" sizes="100vw"
+          loading="lazy" decoding="async">
+        <span class="icscrim"></span>
+        <div class="icin">
+          <span class="icnum">02 <i>/</i> 06</span>
+          <h3>Small &amp; Medium Business</h3>
+          <p>A site that earns its keep — found on Google, clear on what you do, and booked out through a form you actually check.</p>
+          <a class="btn btn-primary ic-cta" href="/quote">Get a price for this sector</a>
+        </div>
+      </article>
+      <article class="icslide" data-i="2" aria-roledescription="slide" aria-label="3 of 6" aria-hidden="true">
+        <img class="icbg" src="img/industries/startups.webp" alt=""
+          srcset="img/industries/startups-860.webp 860w, img/industries/startups.webp 1344w" sizes="100vw"
+          loading="lazy" decoding="async">
+        <span class="icscrim"></span>
+        <div class="icin">
+          <span class="icnum">03 <i>/</i> 06</span>
+          <h3>Startups &amp; SaaS</h3>
+          <p>Launch pages, pricing tables and docs that ship in days, so your runway goes on product rather than on a web build.</p>
+          <a class="btn btn-primary ic-cta" href="/quote">Get a price for this sector</a>
+        </div>
+      </article>
+      <article class="icslide" data-i="3" aria-roledescription="slide" aria-label="4 of 6" aria-hidden="true">
+        <img class="icbg" src="img/industries/healthcare.webp" alt=""
+          srcset="img/industries/healthcare-860.webp 860w, img/industries/healthcare.webp 1344w" sizes="100vw"
+          loading="lazy" decoding="async">
+        <span class="icscrim"></span>
+        <div class="icin">
+          <span class="icnum">04 <i>/</i> 06</span>
+          <h3>Healthcare &amp; Clinics</h3>
+          <p>Appointment booking, clinician profiles and patient information — built to the privacy standard your regulator expects.</p>
+          <a class="btn btn-primary ic-cta" href="/quote">Get a price for this sector</a>
+        </div>
+      </article>
+      <article class="icslide" data-i="4" aria-roledescription="slide" aria-label="5 of 6" aria-hidden="true">
+        <img class="icbg" src="img/industries/retail.webp" alt=""
+          srcset="img/industries/retail-860.webp 860w, img/industries/retail.webp 1344w" sizes="100vw"
+          loading="lazy" decoding="async">
+        <span class="icscrim"></span>
+        <div class="icin">
+          <span class="icnum">05 <i>/</i> 06</span>
+          <h3>Retail &amp; E-commerce</h3>
+          <p>Storefronts that handle stock, payments and delivery, tuned so the checkout doesn't lose the sale at the last step.</p>
+          <a class="btn btn-primary ic-cta" href="/quote">Get a price for this sector</a>
+        </div>
+      </article>
+      <article class="icslide" data-i="5" aria-roledescription="slide" aria-label="6 of 6" aria-hidden="true">
+        <img class="icbg" src="img/industries/logistics.webp" alt=""
+          srcset="img/industries/logistics-860.webp 860w, img/industries/logistics.webp 1344w" sizes="100vw"
+          loading="lazy" decoding="async">
+        <span class="icscrim"></span>
+        <div class="icin">
+          <span class="icnum">06 <i>/</i> 06</span>
+          <h3>Logistics &amp; Transport</h3>
+          <p>Quote calculators, tracking lookups and fleet pages — the operational detail customers phone you about, answered online.</p>
+          <a class="btn btn-primary ic-cta" href="/quote">Get a price for this sector</a>
+        </div>
+      </article>
+      <div class="icctr">
+        <div class="icdots">
+        <button class="icdot is-on" type="button" data-g="0" aria-label="Real Estate and Property" aria-current="true"><span class="icfill"></span></button>
+        <button class="icdot" type="button" data-g="1" aria-label="Small and Medium Business"><span class="icfill"></span></button>
+        <button class="icdot" type="button" data-g="2" aria-label="Startups and SaaS"><span class="icfill"></span></button>
+        <button class="icdot" type="button" data-g="3" aria-label="Healthcare and Clinics"><span class="icfill"></span></button>
+        <button class="icdot" type="button" data-g="4" aria-label="Retail and E-commerce"><span class="icfill"></span></button>
+        <button class="icdot" type="button" data-g="5" aria-label="Logistics and Transport"><span class="icfill"></span></button>
+        </div>
+        <div class="icnav">
+          <button type="button" class="icbtn" id="icprev" aria-label="Previous sector"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button type="button" class="icbtn" id="icplay" aria-label="Pause"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4v16M14 4v16"/></svg></button>
+          <button type="button" class="icbtn" id="icnext" aria-label="Next sector"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+        </div>
+      </div>
+      <p class="visually-hidden" aria-live="polite" id="iclive"></p>
+    </div>
+
+    <p class="ic-gridlead">All twelve sectors — pick yours.</p>
     <div class="industries-grid">
       <a class="ind-tile" href="/quote" data-rv="up" data-rv-d="0" aria-label="Real Estate and Property websites — get a quote">
-        <span class="shot" style="background-image:url(img/industries/real-estate.svg)"></span>
+        <img class="shot" src="img/industries/real-estate-560.webp" alt="" loading="lazy" decoding="async" srcset="img/industries/real-estate-560.webp 560w, img/industries/real-estate-860.webp 860w" sizes="(max-width:760px) 50vw, 25vw">
         <span class="ind-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></span>
         <span class="ind-name">Real Estate &amp; Property</span>
       </a>
       <a class="ind-tile" href="/quote" data-rv="up" data-rv-d="70" aria-label="Small and Medium Business websites — get a quote">
-        <span class="shot" style="background-image:url(img/industries/small-business.svg)"></span>
+        <img class="shot" src="img/industries/small-business-560.webp" alt="" loading="lazy" decoding="async" srcset="img/industries/small-business-560.webp 560w, img/industries/small-business-860.webp 860w" sizes="(max-width:760px) 50vw, 25vw">
         <span class="ind-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v12h16V9"/><path d="M3 9a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0"/></svg></span>
         <span class="ind-name">Small &amp; Medium Business</span>
       </a>
       <a class="ind-tile" href="/quote" data-rv="up" data-rv-d="140" aria-label="Startups and SaaS websites — get a quote">
-        <span class="shot" style="background-image:url(img/industries/startups.svg)"></span>
+        <img class="shot" src="img/industries/startups-560.webp" alt="" loading="lazy" decoding="async" srcset="img/industries/startups-560.webp 560w, img/industries/startups-860.webp 860w" sizes="(max-width:760px) 50vw, 25vw">
         <span class="ind-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s5 2 5 9c0 4-2 7-5 9-3-2-5-5-5-9 0-7 5-9 5-9z"/><circle cx="12" cy="10" r="2"/><path d="M8 17l-3 4M16 17l3 4"/></svg></span>
         <span class="ind-name">Startups &amp; SaaS</span>
       </a>
       <a class="ind-tile" href="/quote" data-rv="up" data-rv-d="210" aria-label="Manufacturing and Industrial websites — get a quote">
-        <span class="shot" style="background-image:url(img/industries/manufacturing.svg)"></span>
+        <img class="shot" src="img/industries/manufacturing-560.webp" alt="" loading="lazy" decoding="async" srcset="img/industries/manufacturing-560.webp 560w, img/industries/manufacturing-860.webp 860w" sizes="(max-width:760px) 50vw, 25vw">
         <span class="ind-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l6 4V9l6 4V4h6v17z"/><path d="M8 17h2M14 17h2"/></svg></span>
         <span class="ind-name">Manufacturing &amp; Industrial</span>
       </a>
       <a class="ind-tile" href="/quote" data-rv="up" data-rv-d="0" aria-label="Government and Public Sector websites — get a quote">
-        <span class="shot" style="background-image:url(img/industries/government.svg)"></span>
+        <img class="shot" src="img/industries/government-560.webp" alt="" loading="lazy" decoding="async" srcset="img/industries/government-560.webp 560w, img/industries/government-860.webp 860w" sizes="(max-width:760px) 50vw, 25vw">
         <span class="ind-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M4 10h16M12 3l9 5H3z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/></svg></span>
         <span class="ind-name">Government &amp; Public Sector</span>
       </a>
       <a class="ind-tile" href="/quote" data-rv="up" data-rv-d="70" aria-label="Charity and Non-profit websites — get a quote">
-        <span class="shot" style="background-image:url(img/industries/charity.svg)"></span>
+        <img class="shot" src="img/industries/charity-560.webp" alt="" loading="lazy" decoding="async" srcset="img/industries/charity-560.webp 560w, img/industries/charity-860.webp 860w" sizes="(max-width:760px) 50vw, 25vw">
         <span class="ind-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 6.6a5 5 0 00-7.1 0L12 8.3l-1.7-1.7a5 5 0 10-7.1 7.1L12 22l8.8-8.3a5 5 0 000-7.1z"/></svg></span>
         <span class="ind-name">Charity &amp; Non-profit</span>
       </a>
       <a class="ind-tile" href="/quote" data-rv="up" data-rv-d="140" aria-label="Healthcare and Clinics websites — get a quote">
-        <span class="shot" style="background-image:url(img/industries/healthcare.svg)"></span>
+        <img class="shot" src="img/industries/healthcare-560.webp" alt="" loading="lazy" decoding="async" srcset="img/industries/healthcare-560.webp 560w, img/industries/healthcare-860.webp 860w" sizes="(max-width:760px) 50vw, 25vw">
         <span class="ind-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span>
         <span class="ind-name">Healthcare &amp; Clinics</span>
       </a>
       <a class="ind-tile" href="/quote" data-rv="up" data-rv-d="210" aria-label="Education and Training websites — get a quote">
-        <span class="shot" style="background-image:url(img/industries/education.svg)"></span>
+        <img class="shot" src="img/industries/education-560.webp" alt="" loading="lazy" decoding="async" srcset="img/industries/education-560.webp 560w, img/industries/education-860.webp 860w" sizes="(max-width:760px) 50vw, 25vw">
         <span class="ind-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9L12 4 2 9l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span>
         <span class="ind-name">Education &amp; Training</span>
       </a>
       <a class="ind-tile" href="/quote" data-rv="up" data-rv-d="0" aria-label="Retail and E-commerce websites — get a quote">
-        <span class="shot" style="background-image:url(img/industries/retail.svg)"></span>
+        <img class="shot" src="img/industries/retail-560.webp" alt="" loading="lazy" decoding="async" srcset="img/industries/retail-560.webp 560w, img/industries/retail-860.webp 860w" sizes="(max-width:760px) 50vw, 25vw">
         <span class="ind-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 14H5z"/><path d="M9 7V5a3 3 0 016 0v2"/></svg></span>
         <span class="ind-name">Retail &amp; E-commerce</span>
       </a>
       <a class="ind-tile" href="/quote" data-rv="up" data-rv-d="70" aria-label="Logistics and Transport websites — get a quote">
-        <span class="shot" style="background-image:url(img/industries/logistics.svg)"></span>
+        <img class="shot" src="img/industries/logistics-560.webp" alt="" loading="lazy" decoding="async" srcset="img/industries/logistics-560.webp 560w, img/industries/logistics-860.webp 860w" sizes="(max-width:760px) 50vw, 25vw">
         <span class="ind-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h12v10H2z"/><path d="M14 10h4l3 3v4h-7z"/><circle cx="6.5" cy="18.5" r="1.8"/><circle cx="17.5" cy="18.5" r="1.8"/></svg></span>
         <span class="ind-name">Logistics &amp; Transport</span>
       </a>
@@ -1564,5 +1704,52 @@
     Get In Touch
   </a>
 </div>
+
+<script>
+(function(){
+  var root=document.getElementById('iccar'); if(!root) return;
+  var slides=[].slice.call(root.querySelectorAll('.icslide'));
+  var dots=[].slice.call(root.querySelectorAll('.icdot'));
+  var live=document.getElementById('iclive'), play=document.getElementById('icplay');
+  var DUR=5200, i=0, t=null, paused=false, seen=false;
+  var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function show(n){
+    n=(n+slides.length)%slides.length;
+    slides[i].classList.remove('is-on'); slides[i].setAttribute('aria-hidden','true');
+    dots[i].classList.remove('is-on'); dots[i].removeAttribute('aria-current');
+    for(var k=0;k<dots.length;k++) dots[k].classList.toggle('is-done',k<n);
+    i=n;
+    slides[i].classList.add('is-on'); slides[i].removeAttribute('aria-hidden');
+    var nx=slides[(i+1)%slides.length].querySelector('.icbg'); if(nx) nx.loading='eager';
+    var f=dots[i].querySelector('.icfill'); f.style.animation='none'; void f.offsetWidth; f.style.animation='';
+    dots[i].classList.add('is-on'); dots[i].setAttribute('aria-current','true');
+    if(live) live.textContent=slides[i].querySelector('h3').textContent;
+  }
+  function tick(){ clearTimeout(t); if(paused||reduce||!seen) return; t=setTimeout(function(){show(i+1);tick();},DUR); }
+  function setPaused(p){
+    paused=p; root.classList.toggle('is-paused',p);
+    play.setAttribute('aria-label',p?'Play':'Pause');
+    play.innerHTML=p?'<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M7 4l12 8-12 8z"/></svg>'
+      :'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 4v16M14 4v16"/></svg>';
+    tick();
+  }
+  document.getElementById('icnext').onclick=function(){show(i+1);tick();};
+  document.getElementById('icprev').onclick=function(){show(i-1);tick();};
+  play.onclick=function(){setPaused(!paused);};
+  dots.forEach(function(d){ d.onclick=function(){ show(+d.getAttribute('data-g')); tick(); }; });
+  root.addEventListener('mouseenter',function(){clearTimeout(t);root.classList.add('is-paused');});
+  root.addEventListener('mouseleave',function(){root.classList.toggle('is-paused',paused);tick();});
+  root.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){show(i+1);tick();} else if(e.key==='ArrowLeft'){show(i-1);tick();}
+  });
+  document.addEventListener('visibilitychange',function(){ document.hidden?clearTimeout(t):tick(); });
+  // only run while on screen
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(en){ seen=en[0].isIntersecting; seen?tick():clearTimeout(t); },
+      {threshold:.25}).observe(root);
+  } else { seen=true; tick(); }
+  if(reduce) setPaused(true);
+})();
+</script>
 </body>
 </html>
