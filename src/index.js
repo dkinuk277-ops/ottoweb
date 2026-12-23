@@ -294,7 +294,7 @@ function customerEmailHtml(opts) {
 const BASE_CSS = `
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Inter',-apple-system,sans-serif;background:#06121A;color:#E2EDF1;line-height:1.55;-webkit-font-smoothing:antialiased}
-  .badge{background:#22D3EE;width:24px;height:24px;border-radius:6px;display:inline-grid;place-items:center;vertical-align:middle;flex-shrink:0;font-size:.74rem;color:#04131A;font-family:Sora,Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.055em;line-height:1;text-transform:lowercase;font-style:normal}.brand i,.logo i{font-style:normal;color:#22D3EE}
+  .badge{width:24px;height:24px;flex-shrink:0;display:inline-block;vertical-align:middle;background:none;border-radius:0}.brand i,.logo i{font-style:normal;color:#22D3EE}
   a{color:inherit}
 `;
 
@@ -314,7 +314,7 @@ function loginPage(error) {
   .err{margin-top:1rem;padding:.7rem;background:rgba(248,113,113,.1);border:1px solid #F87171;border-radius:3px;color:#F87171;font-size:.85rem;text-align:center}
 </style></head><body>
 <form class="card" method="POST" action="/admin/login">
-  <span class="badge" aria-hidden="true">ow</span>
+  <img class="badge" src="/img/mark.svg" width="24" height="24" alt="" aria-hidden="true">
   <h1>Admin console</h1>
   <label for="p">Password</label>
   <input id="p" type="password" name="password" required autofocus>
@@ -451,7 +451,7 @@ function adminPage(rows) {
 </style></head><body>
   <div class="wrap">
     <header>
-      <div class="brand"><span class="badge" aria-hidden="true">ow</span><span>Otto<i>web</i></span></div>
+      <div class="brand"><img class="badge" src="/img/mark.svg" width="24" height="24" alt="" aria-hidden="true"><span>Otto<i>web</i></span></div>
       <div style="display:flex;gap:.5rem">
         <a class="logout" href="/admin/test-email">TEST EMAIL</a>
         <a class="logout" href="/admin/logout">SIGN OUT</a>
@@ -1138,7 +1138,7 @@ export default {
           '.when{color:#4a5568;font-size:.7rem;margin:.3rem 0 0 16px;font-family:JetBrains Mono,monospace}' +
           'h2{font-family:Sora,sans-serif;font-weight:500;font-size:1.1rem;color:#F4FBFD;margin:2rem 0 1rem}' +
           '</style></head><body><div class="wrap">' +
-          '<span class="badge" aria-hidden="true">ow</span><h1>Email test</h1>' +
+          '<img class="badge" src="/img/mark.svg" width="24" height="24" alt="" aria-hidden="true"><h1>Email test</h1>' +
           '<div class="box">' + rows + '</div>' +
           '<div class="res ' + (result && result.ok ? 'good' : 'bad') + '">' +
           (result && result.ok

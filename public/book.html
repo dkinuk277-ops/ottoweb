@@ -39,7 +39,7 @@
   .logo{display:flex;align-items:center;gap:.55rem;font-family:var(--font-display);font-size:1.15rem;
     font-weight:700;color:var(--text-strong);letter-spacing:-.03em}
   .logo i{font-style:normal;color:var(--accent)}
-  .logo-badge{background:var(--accent);width:26px;height:26px;border-radius:7px;display:inline-grid;place-items:center;flex-shrink:0;font-size:.8rem;color:#04131A;font-family:Sora,Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.055em;line-height:1;text-transform:lowercase;font-style:normal}
+  .logo-badge{width:26px;height:26px;flex-shrink:0;display:block;background:none;border-radius:0}
   .back{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.1em;color:var(--muted)}
   .back:hover{color:var(--accent)}
 
@@ -91,7 +91,7 @@
 <nav class="nav">
   <div class="container nav-inner">
     <a class="logo" href="/">
-      <span class="logo-badge" aria-hidden="true">ow</span>
+      <img class="logo-badge" src="/img/mark.svg" width="26" height="26" alt="" aria-hidden="true">
       <span>Otto<i>web</i></span>
     </a>
     <a class="back" href="/">← BACK TO SITE</a>
@@ -175,7 +175,7 @@ var CAL_LINK = "darshank123-hlmxey/30min";
 </script>
 <footer class="site-foot">
   <div class="sf-in">
-    <a class="fmark" href="/"><span class="logo-badge" aria-hidden="true">ow</span><span>Otto<i>web</i></span></a>
+    <a class="fmark" href="/"><img class="logo-badge" src="/img/mark.svg" width="26" height="26" alt="" aria-hidden="true"><span>Otto<i>web</i></span></a>
     <span>&copy; 2026 Ottoweb &middot; Manchester, UK</span>
     <span><a href="/">Home</a> &middot; &middot; <a href="/book">Book a call</a> &middot; <a href="/quote">Get a quote</a></span>
   </div>

@@ -23,7 +23,7 @@
   .wrap{max-width:1280px;margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem)}
 
   header{padding:clamp(2.5rem,6vw,4rem) 0 2rem;border-bottom:1px solid var(--line)}
-  .badge{background:var(--accent);width:24px;height:24px;border-radius:6px;display:inline-grid;place-items:center;vertical-align:middle;flex-shrink:0;font-size:.74rem;color:#04131A;font-family:Sora,Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.055em;line-height:1;text-transform:lowercase;font-style:normal}.brand i,.logo i{font-style:normal;color:var(--accent)}
+  .badge{width:24px;height:24px;flex-shrink:0;display:inline-block;vertical-align:middle;background:none;border-radius:0}.brand i,.logo i{font-style:normal;color:var(--accent)}
   h1{font-family:var(--fd);font-size:clamp(1.9rem,4.4vw,2.9rem);font-weight:500;letter-spacing:-.03em;color:var(--text-strong);margin:1rem 0 .8rem}
   .lead{color:var(--muted);max-width:60ch}
 
@@ -128,7 +128,7 @@
 
 <header>
   <div class="wrap">
-    <span class="badge" aria-hidden="true">ow</span>
+    <img class="badge" src="/img/mark.svg" width="24" height="24" alt="" aria-hidden="true">
     <h1>Six ways to show the templates</h1>
     <p class="lead">All six are built and working below, using the real template pages. Scroll through, see which one you want, and I will rebuild the gallery around it.</p>
   </div>
@@ -333,7 +333,7 @@
 </section>
 
 <footer>
-  <div class="wrap"><span class="badge" aria-hidden="true" style="margin-right:.5rem;vertical-align:-.3em">ow</span>Tell me a number and I will rebuild the gallery around it. <a href="index.html">← Current gallery</a></div>
+  <div class="wrap"><img class="badge" src="/img/mark.svg" width="24" height="24" alt="" aria-hidden="true">Tell me a number and I will rebuild the gallery around it. <a href="index.html">← Current gallery</a></div>
 </footer>
 
 <script>
