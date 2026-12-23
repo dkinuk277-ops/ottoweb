@@ -789,7 +789,8 @@
   .nav-inner{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
   .grp{display:flex;align-items:center;gap:.25rem;flex-wrap:wrap}
   .grp.primary{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:.25rem}
-  .grp.right{margin-left:auto;gap:.4rem}
+  .grp.right{margin-left:auto;gap:.3rem;background:var(--panel);border:1px solid var(--line);
+    border-radius:11px;padding:.25rem}
   .nl{position:relative}
   .nl>button,.nl>a{display:flex;align-items:center;gap:.35rem;background:transparent;border:0;cursor:pointer;
     font-family:var(--font-body);font-size:.88rem;font-weight:500;color:var(--text);padding:.52rem .85rem;
@@ -810,13 +811,28 @@
   .dd span.dsub{display:block;font-size:.76rem;color:var(--muted);line-height:1.42}
   .dd hr{border:0;border-top:1px solid var(--line);margin:.4rem .7rem}
   .dd .all{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.11em;color:var(--accent);padding:.5rem .7rem;display:block}
-  .slink{font-size:.83rem;color:var(--muted);padding:.45rem .6rem;border-radius:7px;text-decoration:none;transition:color .18s}
-  .slink:hover{color:var(--accent)}
-  .wa{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--font-mono);font-size:.68rem;font-weight:700;
-    letter-spacing:.07em;padding:.6rem .9rem;border-radius:8px;color:#25D366;text-decoration:none;
-    background:rgba(37,211,102,.1);box-shadow:inset 0 0 0 1px rgba(37,211,102,.35);transition:all .2s}
-  .wa:hover{background:rgba(37,211,102,.18);color:#4AE583}
-  @media(max-width:1060px){.grp.right .slink{display:none}}
+    /* ---- right-hand nav buttons: obsidian glossy, colour on hover ---- */
+  .rbtn{position:relative;display:inline-flex;align-items:center;gap:.42rem;white-space:nowrap;
+    padding:.56rem .95rem;border-radius:8px;text-decoration:none;cursor:pointer;
+    font-family:var(--font-body);font-size:.84rem;font-weight:600;color:var(--text);
+    background:linear-gradient(180deg,#14303F 0%,#0A1C27 100%);
+    border:1px solid var(--line);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 1px 2px rgba(0,0,0,.45);
+    transition:color .2s,background .2s,border-color .2s,box-shadow .2s,transform .2s}
+  .rbtn:hover,.rbtn:focus-visible{color:var(--ink);border-color:var(--accent);transform:translateY(-1px);
+    background:linear-gradient(180deg,var(--accent-hot) 0%,var(--accent) 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 9px 22px -8px rgba(34,211,238,.6)}
+  .rbtn svg{flex-shrink:0}
+  /* the quote button keeps its mono caps so it still reads as the main action */
+  .rbtn-cta{font-family:var(--font-mono);font-size:.74rem;font-weight:700;letter-spacing:.07em;
+    text-transform:uppercase;padding:.58rem 1.05rem}
+  /* WhatsApp lights up in its own green rather than cyan */
+  .rbtn-wa{font-family:var(--font-mono);font-size:.7rem;font-weight:700;letter-spacing:.06em}
+  .rbtn-wa:hover,.rbtn-wa:focus-visible{color:#04131A;border-color:#25D366;
+    background:linear-gradient(180deg,#4AE583 0%,#25D366 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 9px 22px -8px rgba(37,211,102,.6)}
+  @media(max-width:1060px){.grp.right .rbtn:not(.rbtn-cta):not(.rbtn-wa){display:none}}
+  @media(max-width:620px){.grp.right .rbtn-wa{display:none}}
   @media(max-width:860px){.grp.primary{width:100%;order:3;justify-content:flex-start}.dd{left:0;right:0;min-width:0}}
 
   /* ---------- Glossy buttons ---------- */
