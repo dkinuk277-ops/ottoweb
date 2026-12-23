@@ -186,18 +186,6 @@
     Get In Touch
   </a>
 </div>
-
-<script>
-(function(){
-  var els=[].slice.call(document.querySelectorAll('[data-rv]'));
-  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('rv-in');});return;}
-  document.documentElement.classList.add('rv-on');
-  var io=new IntersectionObserver(function(en){en.forEach(function(x){
-    if(x.isIntersecting){ var d=x.target.getAttribute('data-rv-d')||0;
-      setTimeout(function(){x.target.classList.add('rv-in');},+d); io.unobserve(x.target);}
-  });},{threshold:.12,rootMargin:'0px 0px -8% 0px'});
-  els.forEach(function(e){io.observe(e);});
-})();
-</script>
+<script src="/js/site.js" defer></script>
 </body>
 </html>

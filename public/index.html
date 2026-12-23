@@ -363,70 +363,6 @@
     }
   });
 </script>
-
-<script>
-(function(){
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce || !('IntersectionObserver' in window)) return;
-  document.documentElement.classList.add('rv-on');
-
-  function run(){
-    var els = document.querySelectorAll('[data-rv]');
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if(!e.isIntersecting) return;
-        var el = e.target;
-        var d = parseInt(el.getAttribute('data-rv-d') || '0', 10);
-        setTimeout(function(){ el.classList.add('rv-in'); }, d);
-        io.unobserve(el);
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    els.forEach(function(el){ io.observe(el); });
-
-    // Anything already in view on load reveals immediately.
-    setTimeout(function(){
-      els.forEach(function(el){
-        var r = el.getBoundingClientRect();
-        if(r.top < window.innerHeight * 0.92) el.classList.add('rv-in');
-      });
-    }, 60);
-  }
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
-  else run();
-})();
-</script>
-
-<script>
-  /* nav dropdowns */
-  (function(){
-    var dds = Array.prototype.slice.call(document.querySelectorAll('[data-dd]'));
-    if (!dds.length) return;
-    function closeAll(except){
-      dds.forEach(function(d){
-        if (d === except) return;
-        d.classList.remove('open');
-        var b = d.querySelector('button'); if (b) b.setAttribute('aria-expanded','false');
-      });
-    }
-    dds.forEach(function(d){
-      var btn = d.querySelector('button');
-      btn.addEventListener('click', function(e){
-        e.stopPropagation();
-        var open = d.classList.toggle('open');
-        btn.setAttribute('aria-expanded', String(open));
-        closeAll(d);
-      });
-      if (window.matchMedia && matchMedia('(hover:hover)').matches){
-        d.addEventListener('mouseenter', function(){ closeAll(d); d.classList.add('open'); btn.setAttribute('aria-expanded','true'); });
-        d.addEventListener('mouseleave', function(){ d.classList.remove('open'); btn.setAttribute('aria-expanded','false'); });
-      }
-      d.querySelectorAll('.dd a').forEach(function(a){ a.addEventListener('click', function(){ closeAll(null); }); });
-    });
-    document.addEventListener('click', function(){ closeAll(null); });
-    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeAll(null); });
-  })();
-</script>
-
 <div class="rail">
   <a class="r-meet" href="/book" aria-label="Book a discovery call">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
@@ -439,5 +375,6 @@
 </div>
 
 
+<script src="/js/site.js" defer></script>
 </body>
 </html>
