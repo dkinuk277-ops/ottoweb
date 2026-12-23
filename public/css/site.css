@@ -787,15 +787,25 @@
 
   /* ---------- Nav: two groups with dropdowns ---------- */
   .nav-inner{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
-  .grp{display:flex;align-items:center;gap:.25rem;flex-wrap:wrap}
-  .grp.primary{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:.25rem}
+  .grp{display:flex;align-items:center;gap:.25rem;flex-wrap:wrap;
+    transition:border-color .22s,box-shadow .22s}
+  .grp.primary:hover,.grp.right:hover,.grp.primary:focus-within,.grp.right:focus-within{
+    border-color:rgba(34,211,238,.5);box-shadow:0 0 0 1px rgba(34,211,238,.12)}
+  .grp.primary{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:.25rem;gap:.3rem}
   .grp.right{margin-left:auto;gap:.3rem;background:var(--panel);border:1px solid var(--line);
     border-radius:11px;padding:.25rem}
   .nl{position:relative}
-  .nl>button,.nl>a{display:flex;align-items:center;gap:.35rem;background:transparent;border:0;cursor:pointer;
-    font-family:var(--font-body);font-size:.88rem;font-weight:500;color:var(--text);padding:.52rem .85rem;
-    border-radius:8px;text-decoration:none;transition:background .18s,color .18s}
-  .nl>button:hover,.nl>a:hover,.nl.open>button{background:var(--raise);color:var(--text-strong)}
+  .nl>button,.nl>a{display:flex;align-items:center;gap:.4rem;cursor:pointer;white-space:nowrap;
+    font-family:var(--font-body);font-size:.84rem;font-weight:600;color:var(--text);padding:.56rem .95rem;
+    border-radius:8px;text-decoration:none;
+    background:linear-gradient(180deg,#14303F 0%,#0A1C27 100%);
+    border:1px solid var(--line);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 1px 2px rgba(0,0,0,.45);
+    transition:color .2s,background .2s,border-color .2s,box-shadow .2s,transform .2s}
+  .nl>button:hover,.nl>a:hover,.nl>button:focus-visible,.nl>a:focus-visible,.nl.open>button{
+    color:var(--ink);border-color:var(--accent);transform:translateY(-1px);
+    background:linear-gradient(180deg,var(--accent-hot) 0%,var(--accent) 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 9px 22px -8px rgba(34,211,238,.6)}
   .nl>button svg{transition:transform .22s}
   .nl.open>button svg{transform:rotate(180deg)}
   .dd{position:absolute;top:calc(100% + 10px);left:0;min-width:300px;background:var(--panel);
