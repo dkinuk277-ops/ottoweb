@@ -465,7 +465,7 @@
   .icdot:hover{background:rgba(226,237,241,.42)}
   .icfill{position:absolute;inset:0;width:0;background:var(--accent);border-radius:4px}
   .icdot.is-done .icfill{width:100%}
-  .icdot.is-on .icfill{animation:icgrow 5200ms linear forwards}
+  .icdot.is-on .icfill{animation:icgrow 4500ms linear forwards}
   .iccar.is-paused .icdot.is-on .icfill{animation-play-state:paused}
   @keyframes icgrow{to{width:100%}}
   .icnav{display:flex;gap:.4rem;flex-shrink:0}
@@ -1711,7 +1711,7 @@
   var slides=[].slice.call(root.querySelectorAll('.icslide'));
   var dots=[].slice.call(root.querySelectorAll('.icdot'));
   var live=document.getElementById('iclive'), play=document.getElementById('icplay');
-  var DUR=5200, i=0, t=null, paused=false, seen=false;
+  var DUR=4500, i=0, t=null, paused=false, seen=false;
   var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
   function show(n){
     n=(n+slides.length)%slides.length;
@@ -1737,8 +1737,16 @@
   document.getElementById('icprev').onclick=function(){show(i-1);tick();};
   play.onclick=function(){setPaused(!paused);};
   dots.forEach(function(d){ d.onclick=function(){ show(+d.getAttribute('data-g')); tick(); }; });
-  root.addEventListener('mouseenter',function(){clearTimeout(t);root.classList.add('is-paused');});
-  root.addEventListener('mouseleave',function(){root.classList.toggle('is-paused',paused);tick();});
+  // pause only over the words and the controls, never the whole panel -
+  // a cursor resting anywhere on a section this big used to freeze it
+  [].slice.call(root.querySelectorAll('.icin, .icctr')).forEach(function(z){
+    z.addEventListener('mouseenter',function(){clearTimeout(t);root.classList.add('is-paused');});
+    z.addEventListener('mouseleave',function(){root.classList.toggle('is-paused',paused);tick();});
+  });
+  root.addEventListener('focusin',function(){clearTimeout(t);root.classList.add('is-paused');});
+  root.addEventListener('focusout',function(){
+    if(!root.contains(document.activeElement)){root.classList.toggle('is-paused',paused);tick();}
+  });
   root.addEventListener('keydown',function(e){
     if(e.key==='ArrowRight'){show(i+1);tick();} else if(e.key==='ArrowLeft'){show(i-1);tick();}
   });
@@ -1746,7 +1754,7 @@
   // only run while on screen
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(en){ seen=en[0].isIntersecting; seen?tick():clearTimeout(t); },
-      {threshold:.25}).observe(root);
+      {threshold:.08}).observe(root);
   } else { seen=true; tick(); }
   if(reduce) setPaused(true);
 })();
