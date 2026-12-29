@@ -309,10 +309,16 @@ input,select,textarea{font-size:16px}
         <input type="text" id="q-last" autocomplete="family-name" required>
       </div>
     </div>
-    <div class="field" style="margin-bottom:2rem">
+    <div class="field">
       <label for="q-email">Email</label>
-      <input type="email" id="q-email" autocomplete="email" required>
+      <input type="email" id="q-email" autocomplete="email" inputmode="email" required>
       <div class="field-error" id="email-error">Please enter a valid email address.</div>
+    </div>
+    <div class="field" style="margin-bottom:2rem">
+      <label for="q-phone">Phone</label>
+      <input type="tel" id="q-phone" autocomplete="tel" inputmode="tel"
+             placeholder="+44 7700 900123" required>
+      <div class="field-error" id="phone-error">Please enter a valid phone number.</div>
     </div>
     <div class="nav-row"><button class="btn btn-ghost" data-back>← Back</button><button class="btn btn-primary" data-next disabled>See my plans <span>→</span></button></div>
   </div>
@@ -439,6 +445,7 @@ input,select,textarea{font-size:16px}
       answers.firstName = qFirst.value.trim();
       answers.lastName  = qLast.value.trim();
       answers.email     = qEmail.value.trim();
+      answers.phone     = qPhone.value.trim();
       buildResult();
       show(TOTAL);
     }
@@ -469,6 +476,7 @@ input,select,textarea{font-size:16px}
       first_name: answers.firstName,
       last_name: answers.lastName,
       email: answers.email,
+      phone: answers.phone,
       region: answers.region,
       region_other: answers.regionOther || '',
       org_type: LABELS[answers.orgType] || answers.orgType || '',
@@ -545,6 +553,7 @@ input,select,textarea{font-size:16px}
       const recapRows = [
         ['Name', ((answers.firstName||'') + ' ' + (answers.lastName||'')).trim()],
         ['Email', answers.email],
+        ['Phone', answers.phone],
         ['Country', answers.regionOther],
         ['Organisation', LABELS[answers.orgType]],
         ['Industry', LABELS[answers.industry]],
@@ -668,19 +677,27 @@ input,select,textarea{font-size:16px}
   const qFirst = document.getElementById('q-first');
   const qLast  = document.getElementById('q-last');
   const qEmail = document.getElementById('q-email');
+  const qPhone = document.getElementById('q-phone');
   const emailError = document.getElementById('email-error');
+  const phoneError = document.getElementById('phone-error');
 
   function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+  function validPhone(v){
+    var digits = String(v || '').replace(/[^\d]/g, '');
+    return digits.length >= 7 && digits.length <= 15 && /^[\d\s()+.-]+$/.test(String(v).trim());
+  }
   function detailsReady(){
-    return qFirst.value.trim() && qLast.value.trim() && validEmail(qEmail.value.trim());
+    return qFirst.value.trim() && qLast.value.trim()
+      && validEmail(qEmail.value.trim()) && validPhone(qPhone.value.trim());
   }
   function syncDetails(){
     const btn = qEmail.closest('.step').querySelector('[data-next]');
     btn.disabled = !detailsReady();
-    const v = qEmail.value.trim();
-    emailError.classList.toggle('show', v.length > 0 && !validEmail(v));
+    const ev = qEmail.value.trim(), pv = qPhone.value.trim();
+    emailError.classList.toggle('show', ev.length > 0 && !validEmail(ev));
+    phoneError.classList.toggle('show', pv.length > 0 && !validPhone(pv));
   }
-  [qFirst, qLast, qEmail].forEach(function(el){ el.addEventListener('input', syncDetails); });
+  [qFirst, qLast, qEmail, qPhone].forEach(function(el){ el.addEventListener('input', syncDetails); });
 
   updateProgress();
 })();

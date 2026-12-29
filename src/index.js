@@ -31,6 +31,13 @@ function validEmail(v) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 }
 
+// Accepts international formats: +44 7700 900123, 07700 900123, +91-96867-76664.
+// Deliberately lenient on punctuation, strict on digit count.
+function validPhone(v) {
+  const digits = String(v || '').replace(/[^\d]/g, '');
+  return digits.length >= 7 && digits.length <= 15 && /^[\d\s()+.-]+$/.test(String(v).trim());
+}
+
 async function sha256(text) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -488,10 +495,11 @@ export default {
         const phone = clean(b.phone, 40);
         const description = clean(b.description, MAX_TEXT);
 
-        if (!first || !last || !email || !description) {
+        if (!first || !last || !email || !phone || !description) {
           return json({ error: 'All required fields must be filled.' }, 400);
         }
         if (!validEmail(email)) return json({ error: 'Invalid email address.' }, 400);
+        if (!validPhone(phone)) return json({ error: 'Please enter a valid phone number.' }, 400);
 
         await ensureSchema(env);
         const created_at = new Date().toISOString();
@@ -572,9 +580,11 @@ export default {
         const first = clean(b.first_name, 80);
         const last = clean(b.last_name, 80);
         const email = clean(b.email, 160);
+        const phone = clean(b.phone, 40);
 
-        if (!first || !last || !email) return json({ error: 'Missing details.' }, 400);
+        if (!first || !last || !email || !phone) return json({ error: 'Missing details.' }, 400);
         if (!validEmail(email)) return json({ error: 'Invalid email address.' }, 400);
+        if (!validPhone(phone)) return json({ error: 'Please enter a valid phone number.' }, 400);
 
         await ensureSchema(env);
         const created_at = new Date().toISOString();
@@ -585,15 +595,16 @@ export default {
 
         const res = await env.DB.prepare(
           `INSERT INTO submissions
-             (kind, first_name, last_name, email, region, region_other, org_type, industry,
+             (kind, first_name, last_name, email, phone, region, region_other, org_type, industry,
               pages, purpose, features, content_state, ongoing, scope, recommended_plan,
               recommended_price, created_at, status)
-           VALUES ('quote', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new')`
+           VALUES ('quote', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new')`
         )
           .bind(
             first,
             last,
             email,
+            phone,
             region || null,
             regionOther || null,
             clean(b.org_type, 60) || null,
@@ -620,6 +631,7 @@ export default {
             [
               'Name: ' + first + ' ' + last,
               'Email: ' + email,
+              'Phone: ' + phone,
               'Region: ' + regionLabel,
               'Received: ' + created_at,
               '',
@@ -902,8 +914,9 @@ export default {
         const phone = clean(b.phone, 40);
         const template = clean(b.template, 60);
 
-        if (!first || !last || !email) return json({ error: 'Missing details.' }, 400);
+        if (!first || !last || !email || !phone) return json({ error: 'Missing details.' }, 400);
         if (!validEmail(email)) return json({ error: 'Invalid email address.' }, 400);
+        if (!validPhone(phone)) return json({ error: 'Please enter a valid phone number.' }, 400);
 
         await ensureSchema(env);
         const created_at = new Date().toISOString();
