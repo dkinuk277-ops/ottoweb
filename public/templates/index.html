@@ -120,7 +120,7 @@
   .f{margin-bottom:.9rem;display:flex;flex-direction:column}
   .f label{font-family:var(--fm);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem}
   .f input{width:100%;padding:.72rem .85rem;background:var(--bg);border:1px solid var(--line-strong);border-radius:5px;
-    color:var(--text);font-family:var(--fb);font-size:.95rem}
+    color:var(--text);font-family:var(--fb);font-size:1rem}
   .f input:focus{outline:none;border-color:var(--accent)}
   .ferr{display:none;color:#F87171;font-size:.78rem;margin-top:.3rem}
   .ferr.show{display:block}
@@ -282,7 +282,7 @@
   .f{margin-bottom:.9rem;display:flex;flex-direction:column}
   .f label{font-family:var(--fm);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem}
   .f input{width:100%;padding:.75rem .85rem;background:var(--bg);border:1px solid var(--line-strong);border-radius:5px;
-    color:var(--text);font-family:var(--fb);font-size:.95rem}
+    color:var(--text);font-family:var(--fb);font-size:1rem}
   .f input:focus{outline:none;border-color:var(--accent)}
   .ferr{display:none;color:#F87171;font-size:.78rem;margin-top:.3rem}
   .ferr.show{display:block}
@@ -298,6 +298,30 @@
   footer{background:var(--bg-2);border-top:1px solid var(--line);padding:2.5rem 0;margin-top:2rem;position:relative;z-index:1}
   .f-in{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
   .f-in a:hover{color:var(--accent)}
+
+@media (max-width:900px){
+  input,select,textarea,button,.btn{font-size:16px}
+  input,select{min-height:50px}
+  textarea{min-height:128px}
+  button[type="submit"],.btn{min-height:50px}
+  a{-webkit-tap-highlight-color:rgba(34,211,238,.18)}
+}
+input,select,textarea{font-size:16px}
+
+@media (max-width:900px){
+  /* hover tooltips cannot be used on a touchscreen and their nowrap text
+     pushed the page 47px sideways */
+  .arrow::after,.arrow::before{display:none!important}
+  .ptabs{-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .ptabs::-webkit-scrollbar{display:none}
+  .ptab{min-height:44px}
+  .dot{min-width:34px;min-height:24px;padding:10px 4px;background-clip:content-box}
+}
+
+@media (max-width:900px){
+  footer a,.site-foot a,.back,.back-home,.home-link,.fmark{min-height:44px;display:inline-flex;align-items:center}
+  .logo{min-height:44px;display:inline-flex;align-items:center}
+}
 </style>
 </head>
 <body>

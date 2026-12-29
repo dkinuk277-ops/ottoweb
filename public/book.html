@@ -84,6 +84,20 @@
   .sf-in a{color:var(--muted-2,#5B6E77);text-decoration:none}
   .sf-in a:hover{color:var(--accent,#22D3EE)}
   .sf-in .fmark:hover{color:var(--text-strong,#F4FBFD)}
+
+@media (max-width:900px){
+  input,select,textarea,button,.btn{font-size:16px}
+  input,select{min-height:50px}
+  textarea{min-height:128px}
+  button[type="submit"],.btn{min-height:50px}
+  a{-webkit-tap-highlight-color:rgba(34,211,238,.18)}
+}
+input,select,textarea{font-size:16px}
+
+@media (max-width:900px){
+  footer a,.site-foot a,.back,.back-home,.home-link,.fmark{min-height:44px;display:inline-flex;align-items:center}
+  .logo{min-height:44px;display:inline-flex;align-items:center}
+}
 </style>
 </head>
 <body>

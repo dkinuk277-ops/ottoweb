@@ -70,7 +70,23 @@
     }, 60);
   }
 
-  function init() { navDropdowns(); reveals(); }
+
+  /* ---------- keep the floating bar off the field being typed in ---------- */
+  function railOutOfTheWay() {
+    if (!document.querySelector('.rail')) return;
+    var on = function () { document.body.classList.add('typing'); };
+    var off = function () { document.body.classList.remove('typing'); };
+    document.addEventListener('focusin', function (e) {
+      if (e.target.matches('input, textarea, select')) on();
+    });
+    document.addEventListener('focusout', function (e) {
+      if (e.target.matches('input, textarea, select')) setTimeout(function () {
+        if (!document.activeElement || !document.activeElement.matches('input, textarea, select')) off();
+      }, 80);
+    });
+  }
+
+  function init() { navDropdowns(); reveals(); railOutOfTheWay(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();

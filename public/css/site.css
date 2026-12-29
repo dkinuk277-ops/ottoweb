@@ -182,22 +182,39 @@
   }
 
   @media (max-width: 900px) {
-    .nav-links { display: none; }
-    .nav-toggle { display: block; }
-    .nav-links.open {
+    #nav-links { display: none; }
+    .nav-toggle { display: block; width: 46px; height: 46px; }
+    #nav-links.open {
       display: flex;
       position: absolute;
-      top: 72px;
+      top: 70px;
       left: 0;
       right: 0;
       flex-direction: column;
       background: var(--bg-2);
-      padding: 1.5rem var(--gutter);
+      padding: 1rem var(--gutter) 1.3rem;
+      border: 0;
       border-bottom: 1px solid var(--line);
-      gap: 1rem;
+      border-radius: 0;
+      box-shadow: 0 24px 40px -22px rgba(0,0,0,.9);
+      gap: .55rem;
       align-items: stretch;
     }
-    .nav-links.open .nav-cta { align-self: flex-start; }
+    #nav-links.open .nl { width: 100%; }
+    #nav-links.open .nl > a,
+    #nav-links.open .nl > button { width: 100%; min-height: 48px; font-size: .96rem; justify-content: space-between; }
+    #nav-links.open { max-height: calc(100svh - 76px); overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    /* sub-menus collapse until their tab is tapped, or each one pushes the
+       tabs below it off the bottom of the screen */
+    #nav-links.open .dd {
+      display: none; position: static; width: 100%; margin-top: .4rem;
+      opacity: 1; visibility: visible; transform: none;
+      box-shadow: none; border-radius: 10px;
+    }
+    #nav-links.open .nl.open .dd { display: block; }
+    #nav-links.open .dd a { min-height: 52px; }
+    .grp.right { gap: .4rem; }
+    .grp.right .rbtn { min-height: 44px; }
   }
 
   /* ---------- Buttons ---------- */
@@ -681,7 +698,7 @@
     border: 1px solid var(--line-strong);
     border-radius: 3px;
     font-family: var(--font-body);
-    font-size: 0.95rem;
+    font-size: 1rem;
     color: var(--text);
     transition: border-color 0.2s, background 0.2s;
   }
@@ -1013,3 +1030,35 @@
 .crossbox{display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;
   border:1px solid var(--line);border-radius:18px;padding:1.8rem 1.9rem;background:var(--panel)}
 .crossbox .lead{color:var(--muted);max-width:52ch}
+
+
+  /* ---------- Mobile form and tap-target fixes ---------- */
+  input, select, textarea { font-size: 16px; }
+  @media (max-width: 900px) {
+    input, select, textarea, .btn, button { font-size: 16px; }
+    input, select { min-height: 50px; }
+    textarea { min-height: 128px; }
+    .btn, button[type="submit"] { min-height: 50px; }
+    .sc-cta { display: inline-flex; align-items: center; min-height: 44px; }
+    .fmark, .back-home, .home-link { min-height: 44px; display: inline-flex; align-items: center; }
+    footer a, .sf-in a { display: inline-block; padding: 7px 0; }
+    .logo { min-height: 44px; display: inline-flex; align-items: center; }
+    /* carousel dots were 3px tall - a real finger cannot hit that */
+    .icdot { height: 24px; padding: 10px 0; background-clip: content-box; }
+    .icdot .icfill { top: 10px; bottom: 10px; }
+    /* the fixed bar must not sit on top of the last of the page */
+    body { padding-bottom: 72px; }
+  }
+  /* the bar hides itself while someone is typing, so it never covers the field */
+  body.typing .rail { transform: translateY(120%); }
+  .rail { transition: transform .22s ease; }
+
+  @media (max-width: 900px) {
+    /* the contact block: phone, WhatsApp, email and booking must be easy to hit */
+    #contact a, .cmeta a, .contact-list a { min-height: 48px; display: inline-flex; align-items: center; }
+    .icbtn { width: 44px; height: 44px; }
+    .icdot { height: 28px; padding: 12px 0; }
+    .icdot .icfill { top: 12px; bottom: 12px; }
+    footer a, .sf-in a, .fmark { padding: 9px 0; }
+    .ind-tile { min-height: 132px; }
+  }
